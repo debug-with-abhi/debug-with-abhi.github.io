@@ -1,35 +1,1424 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Smart Queue Predictor</title>
-    <link rel='stylesheet' href='{{ url_for("static", filename="style.css") }}'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Abhishek P | Software Developer Portfolio</title>
+
+    <meta name="description"
+          content="Abhishek P - BCA student and aspiring software developer. Explore my projects, skills and development journey.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #050816;
+            --card: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.12);
+            --text: #ffffff;
+            --muted: #a7aec4;
+            --blue: #4f8cff;
+            --purple: #9b5cff;
+            --cyan: #37d5ff;
+        }
+
+        body {
+            font-family: "Inter", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        section {
+            padding: 110px 8%;
+            position: relative;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* =========================
+           BACKGROUND EFFECTS
+        ========================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -10;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(79,140,255,.15), transparent 30%),
+                radial-gradient(circle at 85% 30%, rgba(155,92,255,.15), transparent 30%),
+                radial-gradient(circle at 50% 90%, rgba(55,213,255,.08), transparent 30%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: .25;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .blob.one {
+            width: 300px;
+            height: 300px;
+            background: #4f8cff;
+            top: 10%;
+            left: -100px;
+        }
+
+        .blob.two {
+            width: 350px;
+            height: 350px;
+            background: #9b5cff;
+            right: -120px;
+            top: 30%;
+            animation-delay: 2s;
+        }
+
+        .blob.three {
+            width: 250px;
+            height: 250px;
+            background: #37d5ff;
+            bottom: 5%;
+            left: 40%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%,100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-40px) translateX(25px);
+            }
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: fixed;
+            top: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+
+            background: rgba(10,15,35,.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+
+            border: 1px solid var(--border);
+            border-radius: 20px;
+
+            padding: 14px 22px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #c8cede;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .menu-btn {
+            display: none;
+            cursor: pointer;
+            font-size: 25px;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 150px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 9px 15px;
+            border: 1px solid rgba(79,140,255,.35);
+            border-radius: 50px;
+            background: rgba(79,140,255,.08);
+            color: #8db5ff;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(50px, 7vw, 90px);
+            line-height: .95;
+            letter-spacing: -5px;
+            margin-bottom: 25px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg,
+                #ffffff,
+                #6ea1ff,
+                #b77aff
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            color: #c4c9d8;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.8;
+            max-width: 650px;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid var(--border);
+            transition: .3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(
+                135deg,
+                var(--blue),
+                var(--purple)
+            );
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px rgba(79,140,255,.18);
+        }
+
+        /* =========================
+           PROFILE GLASS CARD
+        ========================= */
+
+        .profile-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 30px 100px rgba(0,0,0,.3);
+        }
+
+        .profile-circle {
+            width: 170px;
+            height: 170px;
+            margin: 10px auto 25px;
+
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-size: 50px;
+            font-weight: 800;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(79,140,255,.3),
+                    rgba(155,92,255,.3)
+                );
+
+            border: 1px solid rgba(255,255,255,.15);
+
+            box-shadow:
+                0 0 60px rgba(79,140,255,.15);
+        }
+
+        .profile-card h3 {
+            text-align: center;
+            font-size: 25px;
+        }
+
+        .profile-card p {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .stat {
+            background: rgba(255,255,255,.04);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 18px 8px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 22px;
+        }
+
+        .stat span {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        /* =========================
+           SECTION TITLES
+        ========================= */
+
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: var(--blue);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-title h2 {
+            font-size: clamp(35px,5vw,55px);
+            margin-top: 10px;
+            letter-spacing: -2px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            margin-top: 12px;
+            max-width: 650px;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 30px;
+            transition: .3s;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(79,140,255,.35);
+        }
+
+        .glass-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .glass-card p {
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        /* =========================
+           PROJECTS
+        ========================= */
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 25px;
+        }
+
+        .project {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-number {
+            font-size: 13px;
+            color: #719fff;
+            margin-bottom: 20px;
+        }
+
+        .project h3 {
+            font-size: 27px;
+            margin-bottom: 12px;
+        }
+
+        .project p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            padding: 7px 11px;
+            border-radius: 8px;
+            background: rgba(79,140,255,.08);
+            border: 1px solid rgba(79,140,255,.15);
+            font-size: 11px;
+            color: #a9c4ff;
+        }
+
+        .project-link {
+            color: #8db5ff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 15px;
+        }
+
+        .skill {
+            text-align: center;
+            padding: 25px 10px;
+        }
+
+        .skill-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .skill h4 {
+            font-size: 14px;
+        }
+
+        /* =========================
+           JOURNEY
+        ========================= */
+
+        .timeline {
+            max-width: 800px;
+            margin: auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255,255,255,.15);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 35px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 13px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--blue);
+            box-shadow: 0 0 20px rgba(79,140,255,.7);
+        }
+
+        .timeline-item span {
+            color: #719fff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .timeline-item h3 {
+            margin: 7px 0;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* =========================
+           CERTIFICATIONS
+        ========================= */
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 20px;
+        }
+
+        .cert h3 {
+            margin-bottom: 8px;
+        }
+
+        .cert p {
+            color: var(--muted);
+        }
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact-box {
+            text-align: center;
+            padding: 70px 30px;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(40px,6vw,70px);
+            letter-spacing: -3px;
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            max-width: 600px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            text-align: center;
+            padding: 35px;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 900px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 60px;
+            }
+
+            .about-grid,
+            .projects,
+            .cert-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                right: 0;
+
+                background: rgba(10,15,35,.95);
+                backdrop-filter: blur(20px);
+
+                flex-direction: column;
+                padding: 25px;
+                border-radius: 18px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+        }
+
+        @media(max-width: 500px) {
+
+            section {
+                padding: 80px 6%;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+                letter-spacing: -3px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
 </head>
+
 <body>
 
-<div class='container'>
-    <h1>🤖 Smart Queue Management System</h1>
-    <p>AI-Based Waiting Time Prediction</p>
-
-    <form action='/predict' method='POST'>
-
-        <label>Number of People Ahead</label>
-        <input type='number' name='people' required>
-
-        <label>Average Service Time (minutes)</label>
-        <input type='number' name='service_time' required>
-
-        <button type='submit'>Predict Waiting Time</button>
-    </form>
-
-    {% if prediction %}
-    <div class='result'>
-        <h2>Prediction Result</h2>
-        <p><strong>People Ahead:</strong> {{ people }}</p>
-        <p><strong>Service Time:</strong> {{ service_time }} min</p>
-        <p><strong>Estimated Waiting Time:</strong> {{ prediction }} minutes</p>
-    </div>
-    {% endif %}
+<div class="background">
+    <div class="blob one"></div>
+    <div class="blob two"></div>
+    <div class="blob three"></div>
 </div>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+    <div class="logo">
+        ABHISHEK<span>.</span>
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        ☰
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section id="home">
+
+    <div class="container hero">
+
+        <div class="reveal">
+
+            <div class="badge">
+                ● Available for Opportunities
+            </div>
+
+            <h1>
+                Hi, I'm
+                <span class="gradient-text">
+                    Abhishek.
+                </span>
+            </h1>
+
+            <h2>
+                BCA Student & Aspiring Software Developer
+            </h2>
+
+            <p>
+                I turn ideas into practical software solutions.
+                I'm passionate about web development, programming,
+                databases and building projects that solve real-world
+                problems.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#projects" class="btn btn-primary">
+                    Explore My Work →
+                </a>
+
+                <a href="#contact" class="btn">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="profile-card reveal">
+
+            <div class="profile-circle">
+                AP
+            </div>
+
+            <h3>
+                Abhishek P
+            </h3>
+
+            <p>
+                Developer • Learner • Problem Solver
+            </p>
+
+            <div class="stats">
+
+                <div class="stat">
+                    <strong>4+</strong>
+                    <span>Projects</span>
+                </div>
+
+                <div class="stat">
+                    <strong>10+</strong>
+                    <span>Technologies</span>
+                </div>
+
+                <div class="stat">
+                    <strong>∞</strong>
+                    <span>Ideas</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section id="about">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>01 — About Me</span>
+
+            <h2>
+                More than just<br>
+                <span class="gradient-text">
+                    writing code.
+                </span>
+            </h2>
+
+            <p>
+                I'm a BCA student building my foundation in software
+                development and exploring how technology can be used
+                to create useful solutions.
+            </p>
+
+        </div>
+
+
+        <div class="about-grid">
+
+            <div class="glass-card reveal">
+
+                <h3>👨‍💻 Who I Am</h3>
+
+                <p>
+                    I'm Abhishek P, a computer applications student
+                    interested in software development, web technologies,
+                    databases and problem solving.
+
+                    I enjoy learning new technologies and turning what
+                    I learn into practical projects.
+                </p>
+
+            </div>
+
+
+            <div class="glass-card reveal">
+
+                <h3>🎯 What I'm Working Towards</h3>
+
+                <p>
+                    My goal is to continuously improve my technical skills,
+                    build meaningful projects and develop a strong career
+                    in technology.
+
+                    I believe the best way to learn programming is by
+                    building real applications.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section id="projects">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>02 — Featured Work</span>
+
+            <h2>
+                Things I've
+                <span class="gradient-text">
+                    built.
+                </span>
+            </h2>
+
+            <p>
+                A selection of projects I've worked on while learning
+                programming, web development, databases and machine learning.
+            </p>
+
+        </div>
+
+
+        <div class="projects">
+
+
+            <!-- PROJECT 1 -->
+
+            <div class="glass-card project reveal">
+
+                <div class="project-number">
+                    PROJECT 01
+                </div>
+
+                <h3>
+                    SkillSwapHub
+                </h3>
+
+                <p>
+                    A peer-to-peer skill exchange platform where users
+                    can share skills, find people to learn from, teach
+                    others, communicate and build knowledge together
+                    without money being the barrier.
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">Python</span>
+                    <span class="tag">Flask</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">JavaScript</span>
+
+                </div>
+
+                <a href="#" class="project-link">
+                    View Project →
+                </a>
+
+            </div>
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="glass-card project reveal">
+
+                <div class="project-number">
+                    PROJECT 02
+                </div>
+
+                <h3>
+                    Smart Queue Predictor
+                </h3>
+
+                <p>
+                    A machine-learning based application that predicts
+                    customer waiting time using information such as
+                    people in queue, number of counters and average
+                    service time.
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Scikit-learn</span>
+                    <span class="tag">Linear Regression</span>
+                    <span class="tag">Flask</span>
+
+                </div>
+
+                <a href="#" class="project-link">
+                    View Project →
+                </a>
+
+            </div>
+
+
+            <!-- PROJECT 3 -->
+
+            <div class="glass-card project reveal">
+
+                <div class="project-number">
+                    PROJECT 03
+                </div>
+
+                <h3>
+                    E-Commerce Website
+                </h3>
+
+                <p>
+                    A responsive e-commerce website created to demonstrate
+                    front-end development skills, page structure,
+                    styling and user-friendly interface design.
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">HTML</span>
+                    <span class="tag">CSS</span>
+                    <span class="tag">Web Design</span>
+                    <span class="tag">Responsive UI</span>
+
+                </div>
+
+                <a href="#" class="project-link">
+                    View Project →
+                </a>
+
+            </div>
+
+
+            <!-- PROJECT 4 -->
+
+            <div class="glass-card project reveal">
+
+                <div class="project-number">
+                    PROJECT 04
+                </div>
+
+                <h3>
+                    Sales Dashboard
+                </h3>
+
+                <p>
+                    An Excel-based sales dashboard designed to organize,
+                    analyze and visually present sales information
+                    for easier understanding and decision making.
+                </p>
+
+                <div class="tags">
+
+                    <span class="tag">Microsoft Excel</span>
+                    <span class="tag">Data Analysis</span>
+                    <span class="tag">Dashboard</span>
+
+                </div>
+
+                <a href="#" class="project-link">
+                    View Project →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SKILLS
+========================= -->
+
+<section id="skills">
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>03 — Skills</span>
+
+            <h2>
+                My
+                <span class="gradient-text">
+                    toolkit.
+                </span>
+            </h2>
+
+            <p>
+                Technologies and tools I've learned and worked with.
+            </p>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">🐍</div>
+                <h4>Python</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">☕</div>
+                <h4>Java</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">⚙️</div>
+                <h4>C / C++</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">🌐</div>
+                <h4>HTML</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">🎨</div>
+                <h4>CSS</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">⚡</div>
+                <h4>JavaScript</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">🗄️</div>
+                <h4>MySQL / SQL</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">🔥</div>
+                <h4>Flask</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">📊</div>
+                <h4>Excel</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">🐙</div>
+                <h4>Git / GitHub</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">☁️</div>
+                <h4>AWS</h4>
+            </div>
+
+            <div class="glass-card skill reveal">
+                <div class="skill-icon">🧠</div>
+                <h4>Machine Learning</h4>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+                <h3>
+                    Building Real Projects
+                </h3>
+
+                <p>
+                    Developing projects such as SkillSwapHub and
+                    Smart Queue Predictor while improving my
+                    development skills.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CERTIFICATIONS
+========================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>05 — Certifications</span>
+
+            <h2>
+                Learning never
+                <span class="gradient-text">
+                    stops.
+                </span>
+            </h2>
+
+        </div>
+
+
+        <div class="cert-grid">
+
+            <div class="glass-card cert reveal">
+
+                <h3>
+                    HTML & CSS Developer
+                </h3>
+
+                <p>
+                    Udemy Certification
+                </p>
+
+            </div>
+
+
+            <div class="glass-card cert reveal">
+
+                <h3>
+                    Continuous Technical Learning
+                </h3>
+
+                <p>
+                    Currently developing skills in programming,
+                    web development, databases and software development.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     LANGUAGES
+========================= -->
+
+<section>
+
+    <div class="container">
+
+        <div class="section-title reveal">
+
+            <span>06 — Beyond Code</span>
+
+            <h2>
+                A little more
+                <span class="gradient-text">
+                    about me.
+                </span>
+            </h2>
+
+        </div>
+
+
+        <div class="about-grid">
+
+            <div class="glass-card reveal">
+
+                <h3>🌍 Languages</h3>
+
+                <p>
+                    English • Kannada • Tamil
+                </p>
+
+            </div>
+
+
+            <div class="glass-card reveal">
+
+                <h3>📚 Interests</h3>
+
+                <p>
+                    Reading • Technology • Learning New Skills •
+                    Building Projects • Exploring Opportunities
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CONTACT
+========================= -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="glass-card contact-box reveal">
+
+            <div class="section-title">
+
+                <span>07 — Contact</span>
+
+            </div>
+
+            <h2>
+                Let's build something
+                <span class="gradient-text">
+                    great.
+                </span>
+            </h2>
+
+            <p>
+                I'm always interested in learning, building projects
+                and exploring opportunities where I can grow as a
+                software developer.
+            </p>
+
+
+            <div class="socials">
+
+                <!-- CHANGE THESE LINKS -->
+
+                <a href="https://debug-with-abhi.github.io/"
+                   target="_blank"
+                   class="btn btn-primary">
+                    GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/"
+                   target="_blank"
+                   class="btn">
+                    LinkedIn
+                </a>
+
+                <a href="mailto:abhicourse4@gmail.com"
+                   class="btn">
+                    Email Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    © 2026 Abhishek P.
+    Designed & Built with HTML, CSS & JavaScript.
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    /* Mobile Menu */
+
+    function toggleMenu() {
+
+        const nav = document.getElementById("navLinks");
+
+        nav.classList.toggle("show");
+
+    }
+
+
+    /* Scroll Reveal */
+
+    const reveals =
+        document.querySelectorAll(".reveal");
+
+
+    function revealOnScroll() {
+
+        reveals.forEach(element => {
+
+            const windowHeight =
+                window.innerHeight;
+
+            const elementTop =
+                element.getBoundingClientRect().top;
+
+            if(elementTop < windowHeight - 100) {
+
+                element.classList.add("active");
+
+            }
+
+        });
+
+    }
+
+
+    window.addEventListener(
+        "scroll",
+        revealOnScroll
+    );
+
+
+    revealOnScroll();
+
+
+    /* Close mobile menu after clicking */
+
+    document.querySelectorAll(".nav-links a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                document
+                    .getElementById("navLinks")
+                    .classList.remove("show");
+
+            });
+
+        });
+
+</script>
 
 </body>
 </html>
