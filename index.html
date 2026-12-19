@@ -1,1424 +1,628 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Abhishek P | Software Developer Portfolio</title>
-
-    <meta name="description"
-          content="Abhishek P - BCA student and aspiring software developer. Explore my projects, skills and development journey.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <style>
-
-        /* =========================
-           GLOBAL
-        ========================= */
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg: #050816;
-            --card: rgba(255,255,255,0.06);
-            --border: rgba(255,255,255,0.12);
-            --text: #ffffff;
-            --muted: #a7aec4;
-            --blue: #4f8cff;
-            --purple: #9b5cff;
-            --cyan: #37d5ff;
-        }
-
-        body {
-            font-family: "Inter", sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        section {
-            padding: 110px 8%;
-            position: relative;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        /* =========================
-           BACKGROUND EFFECTS
-        ========================= */
-
-        .background {
-            position: fixed;
-            inset: 0;
-            z-index: -10;
-            overflow: hidden;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(79,140,255,.15), transparent 30%),
-                radial-gradient(circle at 85% 30%, rgba(155,92,255,.15), transparent 30%),
-                radial-gradient(circle at 50% 90%, rgba(55,213,255,.08), transparent 30%);
-        }
-
-        .blob {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: .25;
-            animation: float 10s ease-in-out infinite;
-        }
-
-        .blob.one {
-            width: 300px;
-            height: 300px;
-            background: #4f8cff;
-            top: 10%;
-            left: -100px;
-        }
-
-        .blob.two {
-            width: 350px;
-            height: 350px;
-            background: #9b5cff;
-            right: -120px;
-            top: 30%;
-            animation-delay: 2s;
-        }
-
-        .blob.three {
-            width: 250px;
-            height: 250px;
-            background: #37d5ff;
-            bottom: 5%;
-            left: 40%;
-            animation-delay: 4s;
-        }
-
-        @keyframes float {
-            0%,100% {
-                transform: translateY(0) translateX(0);
-            }
-
-            50% {
-                transform: translateY(-40px) translateX(25px);
-            }
-        }
-
-        /* =========================
-           NAVBAR
-        ========================= */
-
-        nav {
-            position: fixed;
-            top: 18px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 90%;
-            max-width: 1100px;
-
-            background: rgba(10,15,35,.65);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-
-            border: 1px solid var(--border);
-            border-radius: 20px;
-
-            padding: 14px 22px;
-
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 21px;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: var(--blue);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #c8cede;
-            font-size: 14px;
-            transition: .3s;
-        }
-
-        .nav-links a:hover {
-            color: white;
-        }
-
-        .menu-btn {
-            display: none;
-            cursor: pointer;
-            font-size: 25px;
-        }
-
-        /* =========================
-           HERO
-        ========================= */
-
-        #home {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 150px;
-        }
-
-        .hero {
-            display: grid;
-            grid-template-columns: 1.2fr .8fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 9px 15px;
-            border: 1px solid rgba(79,140,255,.35);
-            border-radius: 50px;
-            background: rgba(79,140,255,.08);
-            color: #8db5ff;
-            font-size: 13px;
-            margin-bottom: 22px;
-        }
-
-        .hero h1 {
-            font-size: clamp(50px, 7vw, 90px);
-            line-height: .95;
-            letter-spacing: -5px;
-            margin-bottom: 25px;
-        }
-
-        .gradient-text {
-            background: linear-gradient(
-                90deg,
-                #ffffff,
-                #6ea1ff,
-                #b77aff
-            );
-
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero h2 {
-            font-size: 25px;
-            color: #c4c9d8;
-            margin-bottom: 20px;
-            font-weight: 500;
-        }
-
-        .hero p {
-            color: var(--muted);
-            line-height: 1.8;
-            max-width: 650px;
-            font-size: 16px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            margin-top: 35px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 14px 22px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 14px;
-            border: 1px solid var(--border);
-            transition: .3s;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: linear-gradient(
-                135deg,
-                var(--blue),
-                var(--purple)
-            );
-            border: none;
-        }
-
-        .btn:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 15px 40px rgba(79,140,255,.18);
-        }
-
-        /* =========================
-           PROFILE GLASS CARD
-        ========================= */
-
-        .profile-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(25px);
-            border-radius: 30px;
-            padding: 30px;
-            box-shadow: 0 30px 100px rgba(0,0,0,.3);
-        }
-
-        .profile-circle {
-            width: 170px;
-            height: 170px;
-            margin: 10px auto 25px;
-
-            border-radius: 50%;
-
-            display: flex;
-            justify-content: center;
-            align-items: center;
-
-            font-size: 50px;
-            font-weight: 800;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    rgba(79,140,255,.3),
-                    rgba(155,92,255,.3)
-                );
-
-            border: 1px solid rgba(255,255,255,.15);
-
-            box-shadow:
-                0 0 60px rgba(79,140,255,.15);
-        }
-
-        .profile-card h3 {
-            text-align: center;
-            font-size: 25px;
-        }
-
-        .profile-card p {
-            text-align: center;
-            color: var(--muted);
-            margin-top: 8px;
-        }
-
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(3,1fr);
-            gap: 10px;
-            margin-top: 30px;
-        }
-
-        .stat {
-            background: rgba(255,255,255,.04);
-            border: 1px solid var(--border);
-            border-radius: 15px;
-            padding: 18px 8px;
-            text-align: center;
-        }
-
-        .stat strong {
-            display: block;
-            font-size: 22px;
-        }
-
-        .stat span {
-            color: var(--muted);
-            font-size: 11px;
-        }
-
-        /* =========================
-           SECTION TITLES
-        ========================= */
-
-        .section-title {
-            margin-bottom: 50px;
-        }
-
-        .section-title span {
-            color: var(--blue);
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        .section-title h2 {
-            font-size: clamp(35px,5vw,55px);
-            margin-top: 10px;
-            letter-spacing: -2px;
-        }
-
-        .section-title p {
-            color: var(--muted);
-            margin-top: 12px;
-            max-width: 650px;
-            line-height: 1.7;
-        }
-
-        /* =========================
-           ABOUT
-        ========================= */
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 25px;
-        }
-
-        .glass-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 30px;
-            transition: .3s;
-        }
-
-        .glass-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(79,140,255,.35);
-        }
-
-        .glass-card h3 {
-            margin-bottom: 15px;
-        }
-
-        .glass-card p {
-            color: var(--muted);
-            line-height: 1.8;
-        }
-
-        /* =========================
-           PROJECTS
-        ========================= */
-
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(2,1fr);
-            gap: 25px;
-        }
-
-        .project {
-            position: relative;
-            overflow: hidden;
-        }
-
-        .project-number {
-            font-size: 13px;
-            color: #719fff;
-            margin-bottom: 20px;
-        }
-
-        .project h3 {
-            font-size: 27px;
-            margin-bottom: 12px;
-        }
-
-        .project p {
-            color: var(--muted);
-            line-height: 1.7;
-            margin-bottom: 20px;
-        }
-
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 25px;
-        }
-
-        .tag {
-            padding: 7px 11px;
-            border-radius: 8px;
-            background: rgba(79,140,255,.08);
-            border: 1px solid rgba(79,140,255,.15);
-            font-size: 11px;
-            color: #a9c4ff;
-        }
-
-        .project-link {
-            color: #8db5ff;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        /* =========================
-           SKILLS
-        ========================= */
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(4,1fr);
-            gap: 15px;
-        }
-
-        .skill {
-            text-align: center;
-            padding: 25px 10px;
-        }
-
-        .skill-icon {
-            font-size: 30px;
-            margin-bottom: 12px;
-        }
-
-        .skill h4 {
-            font-size: 14px;
-        }
-
-        /* =========================
-           JOURNEY
-        ========================= */
-
-        .timeline {
-            max-width: 800px;
-            margin: auto;
-            position: relative;
-        }
-
-        .timeline::before {
-            content: "";
-            position: absolute;
-            left: 20px;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            background: rgba(255,255,255,.15);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-left: 60px;
-            margin-bottom: 35px;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: 13px;
-            top: 5px;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            background: var(--blue);
-            box-shadow: 0 0 20px rgba(79,140,255,.7);
-        }
-
-        .timeline-item span {
-            color: #719fff;
-            font-size: 13px;
-            font-weight: 700;
-        }
-
-        .timeline-item h3 {
-            margin: 7px 0;
-        }
-
-        .timeline-item p {
-            color: var(--muted);
-            line-height: 1.6;
-        }
-
-        /* =========================
-           CERTIFICATIONS
-        ========================= */
-
-        .cert-grid {
-            display: grid;
-            grid-template-columns: repeat(2,1fr);
-            gap: 20px;
-        }
-
-        .cert h3 {
-            margin-bottom: 8px;
-        }
-
-        .cert p {
-            color: var(--muted);
-        }
-
-        /* =========================
-           CONTACT
-        ========================= */
-
-        .contact-box {
-            text-align: center;
-            padding: 70px 30px;
-        }
-
-        .contact-box h2 {
-            font-size: clamp(40px,6vw,70px);
-            letter-spacing: -3px;
-            margin-bottom: 20px;
-        }
-
-        .contact-box p {
-            color: var(--muted);
-            max-width: 600px;
-            margin: auto;
-            line-height: 1.7;
-        }
-
-        .socials {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
-            flex-wrap: wrap;
-        }
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            text-align: center;
-            padding: 35px;
-            border-top: 1px solid var(--border);
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        /* =========================
-           ANIMATION
-        ========================= */
-
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: 1s;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* =========================
-           RESPONSIVE
-        ========================= */
-
-        @media(max-width: 900px) {
-
-            .hero {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 60px;
-            }
-
-            .about-grid,
-            .projects,
-            .cert-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2,1fr);
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 65px;
-                left: 0;
-                right: 0;
-
-                background: rgba(10,15,35,.95);
-                backdrop-filter: blur(20px);
-
-                flex-direction: column;
-                padding: 25px;
-                border-radius: 18px;
-            }
-
-            .nav-links.show {
-                display: flex;
-            }
-
-            .menu-btn {
-                display: block;
-            }
-        }
-
-        @media(max-width: 500px) {
-
-            section {
-                padding: 80px 6%;
-            }
-
-            .hero h1 {
-                font-size: 48px;
-                letter-spacing: -3px;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-
-        }
-
-    </style>
+<meta charset="UTF-8">
+<title>Projects</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f4f4;--card:#fff;--text:#1d1d1b;--blue:#0077cc;--blue-dark:#0056b3}
+@media (prefers-color-scheme:dark){:root{--bg:#171716;--card:#232321;--text:#f1f0ea}}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);margin:0}
+header{background:var(--blue);color:#fff;text-align:center;font-size:35px;font-weight:bold;padding:14px}
+.container{display:flex;width:90%;margin:30px auto;gap:20px;flex-wrap:wrap}
+.left{flex:1 1 200px;max-width:280px;background:var(--card);border-radius:10px;padding:20px;box-shadow:0 0 10px rgba(0,0,0,.2);align-self:flex-start}
+.left h2{text-align:center;color:var(--blue);margin-top:0}
+.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.left button{padding:15px;font-size:18px;font-weight:bold;border:none;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer;transition:.3s}
+.left button:hover{background:var(--blue-dark)}
+.right{flex:4 1 320px;min-width:0;background:#1e1e1e;color:#00ff88;border-radius:10px;padding:20px;box-shadow:0 0 10px rgba(0,0,0,.2)}
+.right h2{color:#fff;margin-top:0}
+pre{white-space:pre-wrap;font-size:15px;min-height:250px;border:2px solid var(--blue);border-radius:8px;padding:14px;margin:0 0 12px;overflow-x:auto}
+#copy{padding:10px 20px;border:none;border-radius:8px;background:var(--blue);color:#fff;font-size:16px;cursor:pointer}
+</style>
 </head>
-
 <body>
-
-<div class="background">
-    <div class="blob one"></div>
-    <div class="blob two"></div>
-    <div class="blob three"></div>
+<header>Projects</header>
+<div class="container">
+  <div class="left">
+    <h2>Projects</h2>
+    <div class="buttons">
+      <button onclick="showProject(1)">1</button>
+      <button onclick="showProject(2)">2</button>
+      <button onclick="showProject(3)">3</button>
+      <button onclick="showProject(4)">4</button>
+      <button onclick="showProject(5)">5</button>
+      <button onclick="showProject(6)">6</button>
+      <button onclick="showProject(7)">7</button>
+      <button onclick="showProject(8)">8</button>
+      <button onclick="showProject(9)">9</button>
+      <button onclick="showProject(13)">13</button>
+      <button onclick="showProject(14)">14</button>
+      <button onclick="showProject(15)">15</button>
+    </div>
+  </div>
+  <div class="right">
+    <h2 id="title">Select a Project</h2>
+    <pre id="display">Click any project button to view its information.</pre>
+    <button id="copy" onclick="copyProject()">Copy</button>
+  </div>
 </div>
-
-
-<!-- =========================
-     NAVBAR
-========================= -->
-
-<nav>
-
-    <div class="logo">
-        ABHISHEK<span>.</span>
-    </div>
-
-    <ul class="nav-links" id="navLinks">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#journey">Journey</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-
-    <div class="menu-btn" onclick="toggleMenu()">
-        ☰
-    </div>
-
-</nav>
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<section id="home">
-
-    <div class="container hero">
-
-        <div class="reveal">
-
-            <div class="badge">
-                ● Available for Opportunities
-            </div>
-
-            <h1>
-                Hi, I'm
-                <span class="gradient-text">
-                    Abhishek.
-                </span>
-            </h1>
-
-            <h2>
-                BCA Student & Aspiring Software Developer
-            </h2>
-
-            <p>
-                I turn ideas into practical software solutions.
-                I'm passionate about web development, programming,
-                databases and building projects that solve real-world
-                problems.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#projects" class="btn btn-primary">
-                    Explore My Work →
-                </a>
-
-                <a href="#contact" class="btn">
-                    Contact Me
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <div class="profile-card reveal">
-
-            <div class="profile-circle">
-                AP
-            </div>
-
-            <h3>
-                Abhishek P
-            </h3>
-
-            <p>
-                Developer • Learner • Problem Solver
-            </p>
-
-            <div class="stats">
-
-                <div class="stat">
-                    <strong>4+</strong>
-                    <span>Projects</span>
-                </div>
-
-                <div class="stat">
-                    <strong>10+</strong>
-                    <span>Technologies</span>
-                </div>
-
-                <div class="stat">
-                    <strong>∞</strong>
-                    <span>Ideas</span>
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     ABOUT
-========================= -->
-
-<section id="about">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>01 — About Me</span>
-
-            <h2>
-                More than just<br>
-                <span class="gradient-text">
-                    writing code.
-                </span>
-            </h2>
-
-            <p>
-                I'm a BCA student building my foundation in software
-                development and exploring how technology can be used
-                to create useful solutions.
-            </p>
-
-        </div>
-
-
-        <div class="about-grid">
-
-            <div class="glass-card reveal">
-
-                <h3>👨‍💻 Who I Am</h3>
-
-                <p>
-                    I'm Abhishek P, a computer applications student
-                    interested in software development, web technologies,
-                    databases and problem solving.
-
-                    I enjoy learning new technologies and turning what
-                    I learn into practical projects.
-                </p>
-
-            </div>
-
-
-            <div class="glass-card reveal">
-
-                <h3>🎯 What I'm Working Towards</h3>
-
-                <p>
-                    My goal is to continuously improve my technical skills,
-                    build meaningful projects and develop a strong career
-                    in technology.
-
-                    I believe the best way to learn programming is by
-                    building real applications.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     PROJECTS
-========================= -->
-
-<section id="projects">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>02 — Featured Work</span>
-
-            <h2>
-                Things I've
-                <span class="gradient-text">
-                    built.
-                </span>
-            </h2>
-
-            <p>
-                A selection of projects I've worked on while learning
-                programming, web development, databases and machine learning.
-            </p>
-
-        </div>
-
-
-        <div class="projects">
-
-
-            <!-- PROJECT 1 -->
-
-            <div class="glass-card project reveal">
-
-                <div class="project-number">
-                    PROJECT 01
-                </div>
-
-                <h3>
-                    SkillSwapHub
-                </h3>
-
-                <p>
-                    A peer-to-peer skill exchange platform where users
-                    can share skills, find people to learn from, teach
-                    others, communicate and build knowledge together
-                    without money being the barrier.
-                </p>
-
-                <div class="tags">
-
-                    <span class="tag">Python</span>
-                    <span class="tag">Flask</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">HTML</span>
-                    <span class="tag">CSS</span>
-                    <span class="tag">JavaScript</span>
-
-                </div>
-
-                <a href="#" class="project-link">
-                    View Project →
-                </a>
-
-            </div>
-
-
-            <!-- PROJECT 2 -->
-
-            <div class="glass-card project reveal">
-
-                <div class="project-number">
-                    PROJECT 02
-                </div>
-
-                <h3>
-                    Smart Queue Predictor
-                </h3>
-
-                <p>
-                    A machine-learning based application that predicts
-                    customer waiting time using information such as
-                    people in queue, number of counters and average
-                    service time.
-                </p>
-
-                <div class="tags">
-
-                    <span class="tag">Python</span>
-                    <span class="tag">Pandas</span>
-                    <span class="tag">Scikit-learn</span>
-                    <span class="tag">Linear Regression</span>
-                    <span class="tag">Flask</span>
-
-                </div>
-
-                <a href="#" class="project-link">
-                    View Project →
-                </a>
-
-            </div>
-
-
-            <!-- PROJECT 3 -->
-
-            <div class="glass-card project reveal">
-
-                <div class="project-number">
-                    PROJECT 03
-                </div>
-
-                <h3>
-                    E-Commerce Website
-                </h3>
-
-                <p>
-                    A responsive e-commerce website created to demonstrate
-                    front-end development skills, page structure,
-                    styling and user-friendly interface design.
-                </p>
-
-                <div class="tags">
-
-                    <span class="tag">HTML</span>
-                    <span class="tag">CSS</span>
-                    <span class="tag">Web Design</span>
-                    <span class="tag">Responsive UI</span>
-
-                </div>
-
-                <a href="#" class="project-link">
-                    View Project →
-                </a>
-
-            </div>
-
-
-            <!-- PROJECT 4 -->
-
-            <div class="glass-card project reveal">
-
-                <div class="project-number">
-                    PROJECT 04
-                </div>
-
-                <h3>
-                    Sales Dashboard
-                </h3>
-
-                <p>
-                    An Excel-based sales dashboard designed to organize,
-                    analyze and visually present sales information
-                    for easier understanding and decision making.
-                </p>
-
-                <div class="tags">
-
-                    <span class="tag">Microsoft Excel</span>
-                    <span class="tag">Data Analysis</span>
-                    <span class="tag">Dashboard</span>
-
-                </div>
-
-                <a href="#" class="project-link">
-                    View Project →
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     SKILLS
-========================= -->
-
-<section id="skills">
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>03 — Skills</span>
-
-            <h2>
-                My
-                <span class="gradient-text">
-                    toolkit.
-                </span>
-            </h2>
-
-            <p>
-                Technologies and tools I've learned and worked with.
-            </p>
-
-        </div>
-
-
-        <div class="skills-grid">
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">🐍</div>
-                <h4>Python</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">☕</div>
-                <h4>Java</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">⚙️</div>
-                <h4>C / C++</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">🌐</div>
-                <h4>HTML</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">🎨</div>
-                <h4>CSS</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">⚡</div>
-                <h4>JavaScript</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">🗄️</div>
-                <h4>MySQL / SQL</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">🔥</div>
-                <h4>Flask</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">📊</div>
-                <h4>Excel</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">🐙</div>
-                <h4>Git / GitHub</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">☁️</div>
-                <h4>AWS</h4>
-            </div>
-
-            <div class="glass-card skill reveal">
-                <div class="skill-icon">🧠</div>
-                <h4>Machine Learning</h4>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-                <h3>
-                    Building Real Projects
-                </h3>
-
-                <p>
-                    Developing projects such as SkillSwapHub and
-                    Smart Queue Predictor while improving my
-                    development skills.
-                </p>
-
-            </div>
-
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     CERTIFICATIONS
-========================= -->
-
-<section>
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>05 — Certifications</span>
-
-            <h2>
-                Learning never
-                <span class="gradient-text">
-                    stops.
-                </span>
-            </h2>
-
-        </div>
-
-
-        <div class="cert-grid">
-
-            <div class="glass-card cert reveal">
-
-                <h3>
-                    HTML & CSS Developer
-                </h3>
-
-                <p>
-                    Udemy Certification
-                </p>
-
-            </div>
-
-
-            <div class="glass-card cert reveal">
-
-                <h3>
-                    Continuous Technical Learning
-                </h3>
-
-                <p>
-                    Currently developing skills in programming,
-                    web development, databases and software development.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     LANGUAGES
-========================= -->
-
-<section>
-
-    <div class="container">
-
-        <div class="section-title reveal">
-
-            <span>06 — Beyond Code</span>
-
-            <h2>
-                A little more
-                <span class="gradient-text">
-                    about me.
-                </span>
-            </h2>
-
-        </div>
-
-
-        <div class="about-grid">
-
-            <div class="glass-card reveal">
-
-                <h3>🌍 Languages</h3>
-
-                <p>
-                    English • Kannada • Tamil
-                </p>
-
-            </div>
-
-
-            <div class="glass-card reveal">
-
-                <h3>📚 Interests</h3>
-
-                <p>
-                    Reading • Technology • Learning New Skills •
-                    Building Projects • Exploring Opportunities
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     CONTACT
-========================= -->
-
-<section id="contact">
-
-    <div class="container">
-
-        <div class="glass-card contact-box reveal">
-
-            <div class="section-title">
-
-                <span>07 — Contact</span>
-
-            </div>
-
-            <h2>
-                Let's build something
-                <span class="gradient-text">
-                    great.
-                </span>
-            </h2>
-
-            <p>
-                I'm always interested in learning, building projects
-                and exploring opportunities where I can grow as a
-                software developer.
-            </p>
-
-
-            <div class="socials">
-
-                <!-- CHANGE THESE LINKS -->
-
-                <a href="https://debug-with-abhi.github.io/"
-                   target="_blank"
-                   class="btn btn-primary">
-                    GitHub
-                </a>
-
-                <a href="https://www.linkedin.com/"
-                   target="_blank"
-                   class="btn">
-                    LinkedIn
-                </a>
-
-                <a href="mailto:abhicourse4@gmail.com"
-                   class="btn">
-                    Email Me
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    © 2026 Abhishek P.
-    Designed & Built with HTML, CSS & JavaScript.
-
-</footer>
-
-
-<!-- =========================
-     JAVASCRIPT
-========================= -->
-
 <script>
+// Type your information between the backticks ` ` for each project
+const projects = {
+1: `
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>College Web Page</title> 
+</head> 
+<body style="background-color: rgb(201, 130, 160); text-align: center;"> 
+<h1> <img src="logo.jpg" width="42" height="42" style="float:left"> 
+MES College of Arts, Commerce & Science</h1> 
+<p>An Autonomous Institution Affiliated to Dr. Manmohan Singh Bengaluru City University 
+Approved by AICTE & Accredited by NAAC with 'A' Grade</p> 
+<hr> 
+<p> 
+<h2> Empowering Futures, </h2> 
+Inspiring Minds. 
+Explore world-class programs designed to shape tomorrow’s leaders. 
+</p> 
+</body> 
+</html> 
+`,
 
-    /* Mobile Menu */
+2: `
+<! DOCTYPE html> 
+<html> 
+<head> 
+<title>Text Formatting</title> 
+</head> 
+<body> 
+<h2>Text Formatting Examples</h2> 
+<p>This text is <b>bold</b></p> 
+<p>This text is <i>italic</i></p> 
+<p>This text is <u>underlined</u></p> 
+<p>This is an exponent: X<sup>2</sup></p> 
+<p>This is water: H<sub>2</sub>O</p> 
+</body> 
+</html>
+`,
 
-    function toggleMenu() {
+3: `
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>Short Links Demo</title> 
+</head> 
+<body> 
+<hr>  
+<!-- Internal Links Menu --> 
+<h3>Menu for hyperlinks & internal page links</h3> 
+<a href="#sec1">Jump to Section 1</a> | 
+<a href="#sec2">Jump to Section 2</a> 
+<!-- External Links --> 
+<h3>External Links</h3> 
+<p><a href="https://google.com" target="_blank">Google</a></p> 
+<p><a href="https://wikipedia.org" target="_blank">Wikipedia</a></p> 
+ 
+<!-- Adding vertical space so you can see the jump effect --> 
+<br><br><br><br><br><br><br><br><br><br><br><br><br> 
+ 
+<!-- Internal Target Sections --> 
+<h3 id="sec1">Section 1</h3> 
+<p>You jumped to Section 1!</p> 
+ 
+<br><br><br><br><br><br><br><br><br><br><br><br> 
+<h3 id="sec2">Section 2</h3> 
+<p>You jumped to Section 2!</p> 
+</body></html>
+`,
 
-        const nav = document.getElementById("navLinks");
+4: `
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Display Images</title> 
+</head> 
+<body> 
+    <h1>Image Gallery</h1> 
+    <img src="nature.jpg" 
+         alt="Beautiful mountain landscape with trees" 
+         width="400" 
+         height="250"> 
+ 
+    <br><br> 
+ 
+    <img src="flower.jpg" 
+         alt="Colorful red rose in bloom" 
+         width="300" 
+         height="200"> 
+ 
+    <br><br> 
+ 
+    <img src="bird.jpg" 
+         alt="A colorful bird sitting on a tree branch" 
+         width="350" 
+         height="250"> 
+ 
+</body> 
+</html> 
+`,
 
-        nav.classList.toggle("show");
+5: `
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>B.C.A. Semester Timetable</title> 
+</head> 
+<body> 
+<h2 align="center">B.C.A. 5th Semester Class Timetable</h2> 
+<table border="1" cellpadding="10" cellspacing="0" align="center"> 
+<tr> 
+<th>Day</th> 
+<th>10:00 - 11:00</th> 
+<th>11:00 - 12:00</th> 
+<th>12:00 - 1:00</th> 
+<th>1:00 - 1:30</th> 
+<th>1:30 - 2:30</th> 
+<th>2:30 - 3:30</th> 
+<th>3:30 - 4:30</th> 
+<th>4:30 - 5:00</th> 
+</tr> 
+<tr> 
+<th>Monday</th> 
+<td colspan="3"><center>Computer Science Lab<Center></td> 
+<td rowspan="5">BREAK</td> 
+<td>Mathematics</td> 
+<td>Web Development</td> 
+<td>Elective</td> 
+<td>Tutorial</td> 
+</tr> 
+<tr> 
+<th>Tuesday</th> 
+<td colspan="3"><Center>Physics Lab<Center></td> 
+<td>Computer Science</td> 
+<td>Mathematics</td> 
+<td>Web Development</td> 
+<td>Tutorial</td> 
+</tr> 
+<tr> 
+<th>Wednesday</th> 
+<td colspan="3"><Center>Mathematics Lab<Center></td> 
+<td>Physics</td> 
+<td>Computer Science</td> 
+<td>Web Development</td> 
+<td>Tutorial</td> 
+</tr> 
+<tr> 
+<th>Thursday</th> 
+<td>Web Development</td> 
+<td>Web Development</td> 
+<td>Computer Science</td> 
+<td>Mathematics</td> 
+<td>Physics</td> 
+<td>Elective</td> 
+<td>Tutorial</td> 
+</tr> 
+<tr> 
+<th>Friday</th> 
+<td>Physics</td> 
+<td>Computer Science</td> 
+<td>Web Development</td> 
+<td>Elective</td> 
+<td>Mathematics</td> 
+<td>Physics</td> 
+<td>Tutorial</td> 
+</tr> 
+<tr> 
+<th>Saturday</th> 
+<td>Mathematics</td> 
+<td>Elective</td> 
+<td>Computer Science</td> 
+<td colspan="5">—</td> 
+</tr> 
+</table> 
+</body> 
+</html>
+`,
 
-    }
+6: `
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Course Details Lists</title> 
+</head> 
+<body> 
+<!-- 1. ORDERED LIST: Used for sequential steps like the course syllabus modules --> 
+<h2>Course Syllabus (Ordered List)</h2> 
+<ol> 
+<li>Introduction to Web Development</li> 
+<li>HTML5 Structure and Semantics</li> 
+<li>CSS3 Layouts and Styling</li> 
+<li>JavaScript Essentials</li> 
+<li>Final Capstone Project</li> 
+</ol> 
+<!-- 2. UNORDERED LIST: Used for non-sequential items like tools or prerequisites --> 
+<h2>Required Software Tools (Unordered List)</h2> 
+<ul> 
+<li>Visual Studio Code</li> 
+<li>Google Chrome Browser</li> 
+<li>Git and GitHub Desktop</li> 
+<li>Node.js Runtime Environment</li> 
+</ul> 
+ 
+<!-- 3. DEFINITION/DESCRIPTION LIST: Used for key-value terms like course 
+terminology --> 
+<h2>Course Vocabulary (Definition List)</h2> 
+<dl> 
+<dt>HTML</dt> 
+<dd>HyperText Markup Language, the standard structural language for creating web 
+pages.</dd> 
+ 
+<dt>CSS</dt> 
+<dd>Cascading Style Sheets, used to describe the presentation and layout of a 
+document.</dd> 
+ 
+<dt>DOM</dt> 
+<dd>Document Object Model, a programming interface that represents web documents 
+as a tree structure.</dd> 
+</dl> 
+ 
+</body> 
+</html> 
+`,
 
+7: `
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Registration Form</title> 
+</head> 
+<body> 
+ 
+<h2>Student Registration</h2> 
+ 
+<form> 
+    Name: <input type="text"><br><br> 
+ 
+    Email: <input type="email"><br><br> 
+ 
+    Password: <input type="password"><br><br> 
+ 
+    Gender: 
+    <input type="radio" name="g"> Male 
+    <input type="radio" name="g"> Female 
+    <br><br> 
+ 
+    Course: 
+    <select> 
+        <option>BCA</option> 
+        <option>B.Sc</option> 
+        <option>B.Com</option> 
+    </select> 
+    <br><br> 
+    Skills: 
+    <input type="checkbox"> HTML 
+    <input type="checkbox"> CSS 
+    <input type="checkbox"> JavaScript 
+    <br><br> 
+ 
+    Address:<br> 
+    <textarea rows="3"></textarea> 
+    <br><br> 
+ 
+    <input type="submit" value="Register"> 
+    <input type="reset"> 
+ 
+</form> 
+ 
+</body> 
+</html> 
+`,
 
-    /* Scroll Reveal */
+8: `
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>MES ACS</title> 
+ 
+    <style> 
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            background-color: #f2f2f2; 
+        } 
+ 
+        header { 
+            background-color: navy; 
+            color: white; 
+            text-align: center; 
+            padding: 25px; 
+        } 
+ 
+        nav { 
+            background-color: #333; 
+            text-align: center; 
+            padding: 15px; 
+        } 
+ 
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin: 20px; 
+        } 
+ 
+        section { 
+            padding: 20px; 
+            margin: 20px; 
+            background-color: white; 
+        } 
+ 
+        article { 
+            padding: 15px; 
+            border: 1px solid #ccc; 
+            margin-top: 15px; 
+        } 
+ 
+        footer { 
+            background-color: navy; 
+            color: white; 
+            text-align: center; 
+            padding: 15px; 
+        } 
+    </style> 
+</head> 
+ 
+<body> 
+ 
+    <!-- Header --> 
+    <header> 
+        <h1>MES Arts, Commerce and Science College</h1> 
+        <p>Department of Computer Science</p> 
+    </header> 
+ 
+    <!-- Navigation --> 
+    <nav> 
+        <a href="#">Home</a> 
+        <a href="#">About</a> 
+        <a href="#">Courses</a> 
+        <a href="#">Contact</a> 
+    </nav> 
+ 
+    <!-- Section --> 
+    <section> 
+        <h2>Welcome to Our College</h2> 
+ 
+        <p> 
+            MES ACS College provides quality education and 
+            encourages students to develop technical and 
+            professional skills. 
+        </p> 
+ 
+        <!-- Article --> 
+        <article> 
+            <h3>Computer Science Department</h3> 
+ 
+            <p> 
+                The Department of Computer Science offers 
+                undergraduate courses such as BCA and focuses 
+                on programming, web development and data analytics. 
+            </p> 
+        </article> 
+ 
+        <article> 
+            <h3>Latest Activities</h3> 
+ 
+            <p> 
+                Students participate in workshops, seminars, 
+                coding competitions and other technical activities. 
+            </p> 
+        </article> 
+    </section> 
+ 
+    <!-- Footer --> 
+    <footer> 
+        <p>&copy; 2026 MES ACS College. All Rights Reserved.</p> 
+    </footer> 
+ 
+</body> 
+</html>
+`,
 
-    const reveals =
-        document.querySelectorAll(".reveal");
+9: `
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>CSS Types Example</title> 
+ 
+    <!-- External CSS --> 
+    <link rel="stylesheet" href="style.css"> 
+ 
+    <!-- Internal CSS -->a 
+    <style> 
+        h2 { 
+            color: darkblue; 
+            text-align: center; 
+        } 
+ 
+        p { 
+            font-size: 18px; 
+            color: green; 
+        } 
+ 
+        .box { 
+            width: 300px; 
+            padding: 15px; 
+            margin: 20px auto; 
+            border: 2px solid black; 
+            background-color: #f0f8ff; 
+            text-align: center; 
+        } 
+    </style> 
+</head> 
+<body> 
+ 
+    <!-- Inline CSS --> 
+    <h1 style="color: red; text-align: center;"> 
+        Welcome to CSS Demo 
+    </h1> 
+ 
+    <h2>Internal CSS Example</h2> 
+ 
+    <div class="box"> 
+        <p>This paragraph is styled using Internal CSS.</p> 
+    </div> 
+ 
+    <button class="btn">Click Me</button> 
+ 
+</body> 
+</html> 
+Style.css 
+body { 
+    font-family: Arial, sans-serif; 
+    background-color: #f5f5f5; 
+    margin: 20px; 
+} 
+ 
+.btn { 
+    display: block; 
+    margin: 20px auto; 
+    padding: 10px 20px; 
+    background-color: navy; 
+    color: white; 
+    border: none; 
+    border-radius: 5px; 
+    cursor: pointer; 
+} 
+ 
+.btn:hover { 
+    background-color: darkorange; 
+}
+`,
 
+13: `
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Arithmetic operations</title> 
+    <script type="text/javascript"> 
+        function performOperation(){ 
+            var num1 = 
+parseFloat(document.getElementById("number1").value); 
+            var num2 = 
+parseFloat(document.getElementById("number2").value); 
+  
+            // Fixed IDs to exactly match the lowercase/uppercase naming in 
+HTML 
+    document.getElementById("addition").innerHTML = "Addition: " + (num1 + 
+num2); 
+    document.getElementById("Subtraction").innerHTML = "Subtraction: " + 
+(num1 - num2); 
+document.getElementById("Multiplication").innerHTML = "Multiplication: " + 
+(num1 * num2); 
+        document.getElementById("Division").innerHTML = "Division: " + 
+(num1 / num2); 
+   document.getElementById("Remainder").innerHTML = "Remainder: " + (num1 % 
+num2); 
+        } 
+    </script> 
+</head>  
+<body>  
+    <h1>Arithmetic Operations</h1> 
+    <form> 
+        Number1: <input type="number" id="number1"><br> 
+        Number2: <input type="number" id="number2"><br> 
+        <input type="button" value="calculate" 
+onclick="performOperation()"><br> 
+    </form> 
+    <!-- Unified all IDs to use proper spelling and capitalization --> 
+    <p id="addition"></p> 
+    <p id="Subtraction"></p> 
+    <p id="Multiplication"></p> 
+    <p id="Division"></p> 
+    <p id="Remainder"></p> 
+</body> 
+</html> 
 
-    function revealOnScroll() {
+`,
 
-        reveals.forEach(element => {
+14: `
+<! DOCTYPE html> 
+<html> 
+    <head> 
+   <script> 
+        function even_odd () { 
+            var num =   document.getElementById('number').value; 
+ 
+            if ( num % 2){ 
+                document.getElementById('result').innerHTML = "Entered 
+Number is Odd"; 
+            } 
+            else{ 
+                document.getElementById('result').innerHTML = "Entered 
+Number is Even"; 
+            } 
+        } 
+    </script> 
+</head> 
+<body> 
+    <center> 
+        <div id="error"></div> 
+        <center> 
+            <h2> Find Given Number is Even or Odd </h2> 
+            <p>Enter a value</p> 
+            <input type="text" id="number" /> 
+            <button onclick="even\_odd();">Check</button> 
+ 
+            <div id="result"></div> 
+        </center> 
+    </center> 
+</body> 
+</html> 
+`,
 
-            const windowHeight =
-                window.innerHeight;
+15: `
+function getFactorial(num) { 
+    // Step 1: Handle edge cases for negative numbers, 0, and 1 
+    if (num < 0) return "Undefined for negative numbers"; 
+    if (num === 0 || num === 1) return 1; 
+ 
+    let result = 1; 
+ 
+    // Step 2: Loop from 2 up to the target number 
+    for (let i = 2; i <= num; i++) { 
+        result *= i; // Multiplies result by i and updates result 
+    } 
+ 
+    return result; 
+} 
+`
+};
 
-            const elementTop =
-                element.getBoundingClientRect().top;
+function showProject(project){
+  document.getElementById("title").textContent = "Project " + project;
+  document.getElementById("display").textContent = projects[project];
+  document.getElementById("copy").textContent = "Copy";
+}
 
-            if(elementTop < windowHeight - 100) {
-
-                element.classList.add("active");
-
-            }
-
-        });
-
-    }
-
-
-    window.addEventListener(
-        "scroll",
-        revealOnScroll
-    );
-
-
-    revealOnScroll();
-
-
-    /* Close mobile menu after clicking */
-
-    document.querySelectorAll(".nav-links a")
-        .forEach(link => {
-
-            link.addEventListener("click", () => {
-
-                document
-                    .getElementById("navLinks")
-                    .classList.remove("show");
-
-            });
-
-        });
-
+async function copyProject(){
+  const btn = document.getElementById("copy");
+  const box = document.getElementById("display");
+  let ok = false;
+  try { await navigator.clipboard.writeText(box.textContent); ok = true; } catch (e) {}
+  if (!ok) {
+    const r = document.createRange(); r.selectNodeContents(box);
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    try { ok = document.execCommand("copy"); } catch (e) {}
+  }
+  btn.textContent = ok ? "Copied ✓" : "Copy failed";
+  setTimeout(() => btn.textContent = "Copy", 1500);
+}
 </script>
-
 </body>
 </html>
