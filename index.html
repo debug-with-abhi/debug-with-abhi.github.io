@@ -573,6 +573,14 @@ body {
 `,
 
 15: `
+<!DOCTYPE html>
+<html>
+<head>
+<title>Factorial</title>
+</head>
+<body>
+<h2>Factorial using loops</h2>
+<script>
 function getFactorial(num) {
     // Step 1: Handle edge cases for negative numbers, 0, and 1
     if (num < 0) return "Undefined for negative numbers";
@@ -587,6 +595,15 @@ function getFactorial(num) {
 
     return result;
 }
+
+console.log(getFactorial(5)); // Output: 120
+console.log(getFactorial(0));
+
+document.write("Factorial of 5 = " + getFactorial(5) + "<br>");
+document.write("Factorial of 0 = " + getFactorial(0));
+</script>
+</body>
+</html>
 `
 };
 
