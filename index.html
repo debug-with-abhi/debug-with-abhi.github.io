@@ -54,545 +54,168 @@ pre{white-space:pre-wrap;font-size:15px;min-height:250px;border:2px solid var(--
 // Closing script tags inside a program must be written as <\/script>
 const projects = {
 1: `
-<!DOCTYPE html>
-<html>
-<head>
-<title>College Web Page</title>
-</head>
-<body style="background-color: rgb(201, 130, 160); text-align: center;">
-<h1> <img src="logo.jpg" width="42" height="42" style="float:left">
-MES College of Arts, Commerce & Science</h1>
-<p>An Autonomous Institution Affiliated to Dr. Manmohan Singh Bengaluru City University
-Approved by AICTE & Accredited by NAAC with 'A' Grade</p>
-<hr>
-<p>
-<h2> Empowering Futures, </h2>
-Inspiring Minds.
-Explore world-class programs designed to shape tomorrow’s leaders.
-</p>
-</body>
-</html>
+import pandas as pd 
+# Load the dataset 
+df = pd.read_csv(r"players_test.csv") 
+# Total number of players 
+total_players = len(df) 
+print("Total Players:", total_players) 
+# a) Probability distribution of genders 
+print("\n(a) Probability Distribution of Genders") 
+gender_prob = df["Gender"].value_counts(normalize=True) 
+print(gender_prob) 
+# b) Probability of each batting style 
+print("\n(b) Probability of Each Batting Style") 
+batting_prob = df["Batting_Style"].value_counts(normalize=True) 
+print(batting_prob) 
+# c) Probability of each bowling style 
+print("\n(c) Probability of Each Bowling Style") 
+bowling_prob = df["Bowling_Style"].value_counts(normalize=True) 
+print(bowling_prob) 
+# d) Probability distribution of player positions 
+print("\n(d) Probability Distribution of Player Positions") 
+position_prob = df["Position"].value_counts(normalize=True) 
+print(position_prob) 
+# e) Probability distribution of countries 
+MESACS   Data Analytics 
+13 
+ 
+print("\n(e) Probability Distribution of Countries") 
+country_prob = df["Country"].value_counts(normalize=True) 
+print(country_prob) 
 `,
 
 2: `
-<!DOCTYPE html>
-<html>
-<head>
-<title>Text Formatting</title>
-</head>
-<body>
-<h2>Text Formatting Examples</h2>
-<p>This text is <b>bold</b></p>
-<p>This text is <i>italic</i></p>
-<p>This text is <u>underlined</u></p>
-<p>This is an exponent: X<sup>2</sup></p>
-<p>This is water: H<sub>2</sub>O</p>
-</body>
-</html>
+from math import comb 
+# Given values 
+n = 10 
+p = 0.8 
+q = 1 - p 
+# Function to calculate Binomial Probability 
+def binomial_probability(n, x, p): 
+    return comb(n, x) * (p ** x) * ((1 - p) ** (n - x)) 
+# (a) Probability that every visitor buys a souvenir 
+prob_every = binomial_probability(n, 10, p) 
+# (b) Probability that at most 7 visitors buy souvenirs 
+prob_max7 = 0 
+for x in range(0, 8): 
+    prob_max7 += binomial_probability(n, x, p) 
+# Display results 
+print("Probability that every visitor buys a souvenir =", round(prob_every, 4)) 
+print("Probability that at most 7 visitors buy souvenirs =", round(prob_max7, 4))
 `,
 
 3: `
-<!DOCTYPE html>
-<html>
-<head>
-<title>Short Links Demo</title>
-</head>
-<body>
-<hr>
-<!-- Internal Links Menu -->
-<h3>Menu for hyperlinks & internal page links</h3>
-<a href="#sec1">Jump to Section 1</a> |
-<a href="#sec2">Jump to Section 2</a>
-<!-- External Links -->
-<h3>External Links</h3>
-<p><a href="https://google.com" target="_blank">Google</a></p>
-<p><a href="https://wikipedia.org" target="_blank">Wikipedia</a></p>
-
-<!-- Adding vertical space so you can see the jump effect -->
-<br><br><br><br><br><br><br><br><br><br><br><br><br>
-
-<!-- Internal Target Sections -->
-<h3 id="sec1">Section 1</h3>
-<p>You jumped to Section 1!</p>
-
-<br><br><br><br><br><br><br><br><br><br><br><br>
-<h3 id="sec2">Section 2</h3>
-<p>You jumped to Section 2!</p>
-</body></html>
+import pandas as pd 
+# Read the CSV file 
+df = pd.read_csv(r"sample.csv") 
+# Total number of students 
+total_students = len(df) 
+# Probability of scoring less than 800 
+less_than_800 = len(df[df["SAT_Score"] < 800]) 
+prob_less_800 = less_than_800 / total_students 
+# Probability of scoring more than 1300 
+more_than_1300 = len(df[df["SAT_Score"] > 1300]) 
+prob_more_1300 = more_than_1300 / total_students 
+# Display Results 
+print("Total Students:", total_students) 
+print("Students scoring less than 800:", less_than_800) 
+print("Probability of scoring less than 800:", round(prob_less_800, 4)) 
+print("\nStudents scoring more than 1300:", more_than_1300) 
+print("Probability of scoring more than 1300:", round(prob_more_1300, 4))
 `,
 
 4: `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Display Images</title>
-</head>
-<body>
-    <h1>Image Gallery</h1>
-    <img src="nature.jpg"
-         alt="Beautiful mountain landscape with trees"
-         width="400"
-         height="250">
-
-    <br><br>
-
-    <img src="flower.jpg"
-         alt="Colorful red rose in bloom"
-         width="300"
-         height="200">
-
-    <br><br>
-
-    <img src="bird.jpg"
-         alt="A colorful bird sitting on a tree branch"
-         width="350"
-         height="250">
-
-</body>
-</html>
+import pandas as pd 
+from scipy.stats import ttest_1samp 
+# Read the dataset 
+df = pd.read_csv(r"mobile_time.csv") 
+# Display first five records 
+print(df.head()) 
+# One Sample t-Test 
+t_statistic, p_value = ttest_1samp(df["Mobile_Time"], popmean=144) 
+print("\nOne Sample t-Test Results") 
+print("-------------------------") 
+print("Sample Size :", len(df)) 
+print("Sample Mean :", round(df["Mobile_Time"].mean(), 2)) 
+print("t-Statistic :", round(t_statistic, 4)) 
+print("P-Value     :", round(p_value, 4)) 
+# Decision 
+alpha = 0.05 
+if p_value < alpha: 
+    print("\nDecision: Reject the Null Hypothesis (H0)") 
+    print("Conclusion: The population mean time spent accessing the Internet via mobile 
+devices is significantly different from 144 minutes.") 
+else: 
+    print("\nDecision: Fail to Reject the Null Hypothesis (H0)") 
+print("Conclusion: There is no significant evidence that the population mean differs from 144 minutes.") 
 `,
 
 5: `
-<!DOCTYPE html>
-<html>
-<head>
-<title>B.C.A. Semester Timetable</title>
-</head>
-<body>
-<h2 align="center">B.C.A. 5th Semester Class Timetable</h2>
-<table border="1" cellpadding="10" cellspacing="0" align="center">
-<tr>
-<th>Day</th>
-<th>10:00 - 11:00</th>
-<th>11:00 - 12:00</th>
-<th>12:00 - 1:00</th>
-<th>1:00 - 1:30</th>
-<th>1:30 - 2:30</th>
-<th>2:30 - 3:30</th>
-<th>3:30 - 4:30</th>
-<th>4:30 - 5:00</th>
-</tr>
-<tr>
-<th>Monday</th>
-<td colspan="3"><center>Computer Science Lab</center></td>
-<td rowspan="5">BREAK</td>
-<td>Mathematics</td>
-<td>Web Development</td>
-<td>Elective</td>
-<td>Tutorial</td>
-</tr>
-<tr>
-<th>Tuesday</th>
-<td colspan="3"><center>Physics Lab</center></td>
-<td>Computer Science</td>
-<td>Mathematics</td>
-<td>Web Development</td>
-<td>Tutorial</td>
-</tr>
-<tr>
-<th>Wednesday</th>
-<td colspan="3"><center>Mathematics Lab</center></td>
-<td>Physics</td>
-<td>Computer Science</td>
-<td>Web Development</td>
-<td>Tutorial</td>
-</tr>
-<tr>
-<th>Thursday</th>
-<td>Web Development</td>
-<td>Web Development</td>
-<td>Computer Science</td>
-<td>Mathematics</td>
-<td>Physics</td>
-<td>Elective</td>
-<td>Tutorial</td>
-</tr>
-<tr>
-<th>Friday</th>
-<td>Physics</td>
-<td>Computer Science</td>
-<td>Web Development</td>
-<td>Elective</td>
-<td>Mathematics</td>
-<td>Physics</td>
-<td>Tutorial</td>
-</tr>
-<tr>
-<th>Saturday</th>
-<td>Mathematics</td>
-<td>Elective</td>
-<td>Computer Science</td>
-<td colspan="5">—</td>
-</tr>
-</table>
-</body>
-</html>
+import pandas as pd 
+from scipy.stats import ttest_ind 
+# Read CSV file 
+df = pd.read_csv("wing.csv") 
+# Extract the two samples 
+wingA = df["Wing_A"] 
+wingB = df["Wing_B"] 
+# Perform Independent Two Sample t-test 
+t_stat, p_value = ttest_ind(wingA, wingB) 
+print("Mean Delivery Time - Wing A:", round(wingA.mean(),2)) 
+print("Mean Delivery Time - Wing B:", round(wingB.mean(),2)) 
+print("T Statistic:", round(t_stat,4)) 
+print("P Value:", round(p_value,4)) 
+alpha = 0.05 
+if p_value < alpha: 
+    print("\nReject the Null Hypothesis") 
+    print("Conclusion: There is a significant difference in the mean delivery time between 
+Wing A and Wing B.") 
+else: 
+    print("\nFail to Reject the Null Hypothesis") 
+    print("Conclusion: There is no significant difference in the mean delivery time between 
+Wing A and Wing B.")
 `,
 
 6: `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Course Details Lists</title>
-</head>
-<body>
-<!-- 1. ORDERED LIST: Used for sequential steps like the course syllabus modules -->
-<h2>Course Syllabus (Ordered List)</h2>
-<ol>
-<li>Introduction to Web Development</li>
-<li>HTML5 Structure and Semantics</li>
-<li>CSS3 Layouts and Styling</li>
-<li>JavaScript Essentials</li>
-<li>Final Capstone Project</li>
-</ol>
-<!-- 2. UNORDERED LIST: Used for non-sequential items like tools or prerequisites -->
-<h2>Required Software Tools (Unordered List)</h2>
-<ul>
-<li>Visual Studio Code</li>
-<li>Google Chrome Browser</li>
-<li>Git and GitHub Desktop</li>
-<li>Node.js Runtime Environment</li>
-</ul>
-
-<!-- 3. DEFINITION/DESCRIPTION LIST: Used for key-value terms like course terminology -->
-<h2>Course Vocabulary (Definition List)</h2>
-<dl>
-<dt>HTML</dt>
-<dd>HyperText Markup Language, the standard structural language for creating web pages.</dd>
-
-<dt>CSS</dt>
-<dd>Cascading Style Sheets, used to describe the presentation and layout of a document.</dd>
-
-<dt>DOM</dt>
-<dd>Document Object Model, a programming interface that represents web documents as a tree structure.</dd>
-</dl>
-
-</body>
-</html>
+import pandas as pd 
+from scipy.stats import ttest_rel 
+# Read CSV file 
+df = pd.read_csv("Concrete.csv") 
+print("First 5 rows:") 
+print(df.head()) 
+# Check column names 
+print("\nColumns:", df.columns.tolist()) 
+# Rename these if your CSV has different column names 
+day2 = df.iloc[:, 0]      # First column (2 Days) 
+day7 = df.iloc[:, 1]      # Second column (7 Days) 
+# Descriptive Statistics 
+print("\nDescriptive Statistics") 
+print("----------------------") 
+print("Mean (2 Days):", round(day2.mean(), 3)) 
+print("Mean (7 Days):", round(day7.mean(), 3)) 
+print("Std Dev (2 Days):", round(day2.std(), 3)) 
+print("Std Dev (7 Days):", round(day7.std(), 3)) 
+# Paired t-test 
+# H1: Mean strength at 2 days < Mean strength at 7 days 
+t_stat, p_value = ttest_rel(day2, day7, alternative='less') 
+print("\nPaired t-Test") 
+print("----------------------") 
+print("t-Statistic :", round(t_stat, 4)) 
+print("P-Value     :", round(p_value, 6)) 
+alpha = 0.01 
+print("\nDecision") 
+print("----------------------") 
+if p_value < alpha: 
+    print("Reject the Null Hypothesis") 
+    print("Conclusion:") 
+    print("There is sufficient evidence that the mean concrete strength at 2 days is lower than 
+at 7 days.") 
+else: 
+    print("Fail to Reject the Null Hypothesis") 
+    print("Conclusion:") 
+    print("There is insufficient evidence that the mean concrete strength at 2 days is lower than 
+at 7 days.") 
 `,
-
-7: `
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Registration Form</title>
-</head>
-<body>
-
-<h2>Student Registration</h2>
-
-<form>
-    Name: <input type="text"><br><br>
-
-    Email: <input type="email"><br><br>
-
-    Password: <input type="password"><br><br>
-
-    Gender:
-    <input type="radio" name="g"> Male
-    <input type="radio" name="g"> Female
-    <br><br>
-
-    Course:
-    <select>
-        <option>BCA</option>
-        <option>B.Sc</option>
-        <option>B.Com</option>
-    </select>
-    <br><br>
-    Skills:
-    <input type="checkbox"> HTML
-    <input type="checkbox"> CSS
-    <input type="checkbox"> JavaScript
-    <br><br>
-
-    Address:<br>
-    <textarea rows="3"></textarea>
-    <br><br>
-
-    <input type="submit" value="Register">
-    <input type="reset">
-
-</form>
-
-</body>
-</html>
-`,
-
-8: `
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MES ACS</title>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            background-color: #f2f2f2;
-        }
-
-        header {
-            background-color: navy;
-            color: white;
-            text-align: center;
-            padding: 25px;
-        }
-
-        nav {
-            background-color: #333;
-            text-align: center;
-            padding: 15px;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 20px;
-        }
-
-        section {
-            padding: 20px;
-            margin: 20px;
-            background-color: white;
-        }
-
-        article {
-            padding: 15px;
-            border: 1px solid #ccc;
-            margin-top: 15px;
-        }
-
-        footer {
-            background-color: navy;
-            color: white;
-            text-align: center;
-            padding: 15px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <!-- Header -->
-    <header>
-        <h1>MES Arts, Commerce and Science College</h1>
-        <p>Department of Computer Science</p>
-    </header>
-
-    <!-- Navigation -->
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Courses</a>
-        <a href="#">Contact</a>
-    </nav>
-
-    <!-- Section -->
-    <section>
-        <h2>Welcome to Our College</h2>
-
-        <p>
-            MES ACS College provides quality education and
-            encourages students to develop technical and
-            professional skills.
-        </p>
-
-        <!-- Article -->
-        <article>
-            <h3>Computer Science Department</h3>
-
-            <p>
-                The Department of Computer Science offers
-                undergraduate courses such as BCA and focuses
-                on programming, web development and data analytics.
-            </p>
-        </article>
-
-        <article>
-            <h3>Latest Activities</h3>
-
-            <p>
-                Students participate in workshops, seminars,
-                coding competitions and other technical activities.
-            </p>
-        </article>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 MES ACS College. All Rights Reserved.</p>
-    </footer>
-
-</body>
-</html>
-`,
-
-9: `
-<!DOCTYPE html>
-<html>
-<head>
-    <title>CSS Types Example</title>
-
-    <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Internal CSS -->
-    <style>
-        h2 {
-            color: darkblue;
-            text-align: center;
-        }
-
-        p {
-            font-size: 18px;
-            color: green;
-        }
-
-        .box {
-            width: 300px;
-            padding: 15px;
-            margin: 20px auto;
-            border: 2px solid black;
-            background-color: #f0f8ff;
-            text-align: center;
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Inline CSS -->
-    <h1 style="color: red; text-align: center;">
-        Welcome to CSS Demo
-    </h1>
-
-    <h2>Internal CSS Example</h2>
-
-    <div class="box">
-        <p>This paragraph is styled using Internal CSS.</p>
-    </div>
-
-    <button class="btn">Click Me</button>
-
-</body>
-</html>
-
-Style.css
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
-    margin: 20px;
-}
-
-.btn {
-    display: block;
-    margin: 20px auto;
-    padding: 10px 20px;
-    background-color: navy;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.btn:hover {
-    background-color: darkorange;
-}
-`,
-
-13: `
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Arithmetic operations</title>
-    <script type="text/javascript">
-        function performOperation(){
-            var num1 = parseFloat(document.getElementById("number1").value);
-            var num2 = parseFloat(document.getElementById("number2").value);
-
-            document.getElementById("addition").innerHTML = "Addition: " + (num1 + num2);
-            document.getElementById("Subtraction").innerHTML = "Subtraction: " + (num1 - num2);
-            document.getElementById("Multiplication").innerHTML = "Multiplication: " + (num1 * num2);
-            document.getElementById("Division").innerHTML = "Division: " + (num1 / num2);
-            document.getElementById("Remainder").innerHTML = "Remainder: " + (num1 % num2);
-        }
-    <\/script>
-</head>
-<body>
-    <h1>Arithmetic Operations</h1>
-    <form>
-        Number1: <input type="number" id="number1"><br>
-        Number2: <input type="number" id="number2"><br>
-        <input type="button" value="calculate" onclick="performOperation()"><br>
-    </form>
-    <p id="addition"></p>
-    <p id="Subtraction"></p>
-    <p id="Multiplication"></p>
-    <p id="Division"></p>
-    <p id="Remainder"></p>
-</body>
-</html>
-`,
-
-14: `
-<!DOCTYPE html>
-<html>
-<head>
-    <script>
-        function even_odd() {
-            var num = document.getElementById('number').value;
-
-            if (num % 2) {
-                document.getElementById('result').innerHTML = "Entered Number is Odd";
-            }
-            else {
-                document.getElementById('result').innerHTML = "Entered Number is Even";
-            }
-        }
-    <\/script>
-</head>
-<body>
-    <center>
-        <div id="error"></div>
-        <center>
-            <h2> Find Given Number is Even or Odd </h2>
-            <p>Enter a value</p>
-            <input type="text" id="number" />
-            <button onclick="even_odd();">Check</button>
-
-            <div id="result"></div>
-        </center>
-    </center>
-</body>
-</html>
-`,
-
-15: `
-function getFactorial(num) {
-    // Step 1: Handle edge cases for negative numbers, 0, and 1
-    if (num < 0) return "Undefined for negative numbers";
-    if (num === 0 || num === 1) return 1;
-
-    let result = 1;
-
-    // Step 2: Loop from 2 up to the target number
-    for (let i = 2; i <= num; i++) {
-        result *= i; // Multiplies result by i and updates result
-    }
-
-    return result;
-}
-
-console.log(getFactorial(5)); // Output: 120
-console.log(getFactorial(0));
-`
-};
-
 function showProject(project){
   document.getElementById("title").textContent = "Project " + project;
   document.getElementById("display").textContent = projects[project];
