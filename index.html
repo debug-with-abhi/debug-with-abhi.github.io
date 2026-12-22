@@ -34,7 +34,7 @@ pre{white-space:pre-wrap;font-size:15px;min-height:250px;border:2px solid var(--
       <button onclick="showProject(4)">4</button>
       <button onclick="showProject(5)">5</button>
       <button onclick="showProject(6)">6</button>
-          </div>
+    </div>
   </div>
   <div class="right">
     <div class="title-row">
@@ -47,169 +47,157 @@ pre{white-space:pre-wrap;font-size:15px;min-height:250px;border:2px solid var(--
 <script>
 // Closing script tags inside a program must be written as <\/script>
 const projects = {
-1: `
-import pandas as pd 
-# Load the dataset 
-df = pd.read_csv(r"players_test.csv") 
-# Total number of players 
-total_players = len(df) 
-print("Total Players:", total_players) 
-# a) Probability distribution of genders 
-print("\n(a) Probability Distribution of Genders") 
-gender_prob = df["Gender"].value_counts(normalize=True) 
-print(gender_prob) 
-# b) Probability of each batting style 
-print("\n(b) Probability of Each Batting Style") 
-batting_prob = df["Batting_Style"].value_counts(normalize=True) 
-print(batting_prob) 
-# c) Probability of each bowling style 
-print("\n(c) Probability of Each Bowling Style") 
-bowling_prob = df["Bowling_Style"].value_counts(normalize=True) 
-print(bowling_prob) 
-# d) Probability distribution of player positions 
-print("\n(d) Probability Distribution of Player Positions") 
-position_prob = df["Position"].value_counts(normalize=True) 
-print(position_prob) 
-# e) Probability distribution of countries 
-MESACS   Data Analytics 
-13 
- 
-print("\n(e) Probability Distribution of Countries") 
-country_prob = df["Country"].value_counts(normalize=True) 
-print(country_prob) 
+1: String.raw`import pandas as pd
+# Load the dataset
+df = pd.read_csv(r"players_test.csv")
+# Total number of players
+total_players = len(df)
+print("Total Players:", total_players)
+# a) Probability distribution of genders
+print("\n(a) Probability Distribution of Genders")
+gender_prob = df["Gender"].value_counts(normalize=True)
+print(gender_prob)
+# b) Probability of each batting style
+print("\n(b) Probability of Each Batting Style")
+batting_prob = df["Batting_Style"].value_counts(normalize=True)
+print(batting_prob)
+# c) Probability of each bowling style
+print("\n(c) Probability of Each Bowling Style")
+bowling_prob = df["Bowling_Style"].value_counts(normalize=True)
+print(bowling_prob)
+# d) Probability distribution of player positions
+print("\n(d) Probability Distribution of Player Positions")
+position_prob = df["Position"].value_counts(normalize=True)
+print(position_prob)
+# e) Probability distribution of countries
+print("\n(e) Probability Distribution of Countries")
+country_prob = df["Country"].value_counts(normalize=True)
+print(country_prob)
 `,
 
-2: `
-from math import comb 
-# Given values 
-n = 10 
-p = 0.8 
-q = 1 - p 
-# Function to calculate Binomial Probability 
-def binomial_probability(n, x, p): 
-    return comb(n, x) * (p ** x) * ((1 - p) ** (n - x)) 
-# (a) Probability that every visitor buys a souvenir 
-prob_every = binomial_probability(n, 10, p) 
-# (b) Probability that at most 7 visitors buy souvenirs 
-prob_max7 = 0 
-for x in range(0, 8): 
-    prob_max7 += binomial_probability(n, x, p) 
-# Display results 
-print("Probability that every visitor buys a souvenir =", round(prob_every, 4)) 
+2: String.raw`from math import comb
+# Given values
+n = 10
+p = 0.8
+q = 1 - p
+# Function to calculate Binomial Probability
+def binomial_probability(n, x, p):
+    return comb(n, x) * (p ** x) * ((1 - p) ** (n - x))
+# (a) Probability that every visitor buys a souvenir
+prob_every = binomial_probability(n, 10, p)
+# (b) Probability that at most 7 visitors buy souvenirs
+prob_max7 = 0
+for x in range(0, 8):
+    prob_max7 += binomial_probability(n, x, p)
+# Display results
+print("Probability that every visitor buys a souvenir =", round(prob_every, 4))
 print("Probability that at most 7 visitors buy souvenirs =", round(prob_max7, 4))
 `,
 
-3: `
-import pandas as pd 
-# Read the CSV file 
-df = pd.read_csv(r"sample.csv") 
-# Total number of students 
-total_students = len(df) 
-# Probability of scoring less than 800 
-less_than_800 = len(df[df["SAT_Score"] < 800]) 
-prob_less_800 = less_than_800 / total_students 
-# Probability of scoring more than 1300 
-more_than_1300 = len(df[df["SAT_Score"] > 1300]) 
-prob_more_1300 = more_than_1300 / total_students 
-# Display Results 
-print("Total Students:", total_students) 
-print("Students scoring less than 800:", less_than_800) 
-print("Probability of scoring less than 800:", round(prob_less_800, 4)) 
-print("\nStudents scoring more than 1300:", more_than_1300) 
+3: String.raw`import pandas as pd
+# Read the CSV file
+df = pd.read_csv(r"sample.csv")
+# Total number of students
+total_students = len(df)
+# Probability of scoring less than 800
+less_than_800 = len(df[df["SAT_Score"] < 800])
+prob_less_800 = less_than_800 / total_students
+# Probability of scoring more than 1300
+more_than_1300 = len(df[df["SAT_Score"] > 1300])
+prob_more_1300 = more_than_1300 / total_students
+# Display Results
+print("Total Students:", total_students)
+print("Students scoring less than 800:", less_than_800)
+print("Probability of scoring less than 800:", round(prob_less_800, 4))
+print("\nStudents scoring more than 1300:", more_than_1300)
 print("Probability of scoring more than 1300:", round(prob_more_1300, 4))
 `,
 
-4: `
-import pandas as pd 
-from scipy.stats import ttest_1samp 
-# Read the dataset 
-df = pd.read_csv(r"mobile_time.csv") 
-# Display first five records 
-print(df.head()) 
-# One Sample t-Test 
-t_statistic, p_value = ttest_1samp(df["Mobile_Time"], popmean=144) 
-print("\nOne Sample t-Test Results") 
-print("-------------------------") 
-print("Sample Size :", len(df)) 
-print("Sample Mean :", round(df["Mobile_Time"].mean(), 2)) 
-print("t-Statistic :", round(t_statistic, 4)) 
-print("P-Value     :", round(p_value, 4)) 
-# Decision 
-alpha = 0.05 
-if p_value < alpha: 
-    print("\nDecision: Reject the Null Hypothesis (H0)") 
-    print("Conclusion: The population mean time spent accessing the Internet via mobile 
-devices is significantly different from 144 minutes.") 
-else: 
-    print("\nDecision: Fail to Reject the Null Hypothesis (H0)") 
-print("Conclusion: There is no significant evidence that the population mean differs from 144 minutes.") 
+4: String.raw`import pandas as pd
+from scipy.stats import ttest_1samp
+# Read the dataset
+df = pd.read_csv(r"mobile_time.csv")
+# Display first five records
+print(df.head())
+# One Sample t-Test
+t_statistic, p_value = ttest_1samp(df["Mobile_Time"], popmean=144)
+print("\nOne Sample t-Test Results")
+print("-------------------------")
+print("Sample Size :", len(df))
+print("Sample Mean :", round(df["Mobile_Time"].mean(), 2))
+print("t-Statistic :", round(t_statistic, 4))
+print("P-Value     :", round(p_value, 4))
+# Decision
+alpha = 0.05
+if p_value < alpha:
+    print("\nDecision: Reject the Null Hypothesis (H0)")
+    print("Conclusion: The population mean time spent accessing the Internet via mobile devices is significantly different from 144 minutes.")
+else:
+    print("\nDecision: Fail to Reject the Null Hypothesis (H0)")
+    print("Conclusion: There is no significant evidence that the population mean differs from 144 minutes.")
 `,
 
-5: `
-import pandas as pd 
-from scipy.stats import ttest_ind 
-# Read CSV file 
-df = pd.read_csv("wing.csv") 
-# Extract the two samples 
-wingA = df["Wing_A"] 
-wingB = df["Wing_B"] 
-# Perform Independent Two Sample t-test 
-t_stat, p_value = ttest_ind(wingA, wingB) 
-print("Mean Delivery Time - Wing A:", round(wingA.mean(),2)) 
-print("Mean Delivery Time - Wing B:", round(wingB.mean(),2)) 
-print("T Statistic:", round(t_stat,4)) 
-print("P Value:", round(p_value,4)) 
-alpha = 0.05 
-if p_value < alpha: 
-    print("\nReject the Null Hypothesis") 
-    print("Conclusion: There is a significant difference in the mean delivery time between 
-Wing A and Wing B.") 
-else: 
-    print("\nFail to Reject the Null Hypothesis") 
-    print("Conclusion: There is no significant difference in the mean delivery time between 
-Wing A and Wing B.")
+5: String.raw`import pandas as pd
+from scipy.stats import ttest_ind
+# Read CSV file
+df = pd.read_csv("wing.csv")
+# Extract the two samples
+wingA = df["Wing_A"]
+wingB = df["Wing_B"]
+# Perform Independent Two Sample t-test
+t_stat, p_value = ttest_ind(wingA, wingB)
+print("Mean Delivery Time - Wing A:", round(wingA.mean(),2))
+print("Mean Delivery Time - Wing B:", round(wingB.mean(),2))
+print("T Statistic:", round(t_stat,4))
+print("P Value:", round(p_value,4))
+alpha = 0.05
+if p_value < alpha:
+    print("\nReject the Null Hypothesis")
+    print("Conclusion: There is a significant difference in the mean delivery time between Wing A and Wing B.")
+else:
+    print("\nFail to Reject the Null Hypothesis")
+    print("Conclusion: There is no significant difference in the mean delivery time between Wing A and Wing B.")
 `,
 
-6: `
-import pandas as pd 
-from scipy.stats import ttest_rel 
-# Read CSV file 
-df = pd.read_csv("Concrete.csv") 
-print("First 5 rows:") 
-print(df.head()) 
-# Check column names 
-print("\nColumns:", df.columns.tolist()) 
-# Rename these if your CSV has different column names 
-day2 = df.iloc[:, 0]      # First column (2 Days) 
-day7 = df.iloc[:, 1]      # Second column (7 Days) 
-# Descriptive Statistics 
-print("\nDescriptive Statistics") 
-print("----------------------") 
-print("Mean (2 Days):", round(day2.mean(), 3)) 
-print("Mean (7 Days):", round(day7.mean(), 3)) 
-print("Std Dev (2 Days):", round(day2.std(), 3)) 
-print("Std Dev (7 Days):", round(day7.std(), 3)) 
-# Paired t-test 
-# H1: Mean strength at 2 days < Mean strength at 7 days 
-t_stat, p_value = ttest_rel(day2, day7, alternative='less') 
-print("\nPaired t-Test") 
-print("----------------------") 
-print("t-Statistic :", round(t_stat, 4)) 
-print("P-Value     :", round(p_value, 6)) 
-alpha = 0.01 
-print("\nDecision") 
-print("----------------------") 
-if p_value < alpha: 
-    print("Reject the Null Hypothesis") 
-    print("Conclusion:") 
-    print("There is sufficient evidence that the mean concrete strength at 2 days is lower than 
-at 7 days.") 
-else: 
-    print("Fail to Reject the Null Hypothesis") 
-    print("Conclusion:") 
-    print("There is insufficient evidence that the mean concrete strength at 2 days is lower than 
-at 7 days.") 
-`,
+6: String.raw`import pandas as pd
+from scipy.stats import ttest_rel
+# Read CSV file
+df = pd.read_csv("Concrete.csv")
+print("First 5 rows:")
+print(df.head())
+# Check column names
+print("\nColumns:", df.columns.tolist())
+# Rename these if your CSV has different column names
+day2 = df.iloc[:, 0]      # First column (2 Days)
+day7 = df.iloc[:, 1]      # Second column (7 Days)
+# Descriptive Statistics
+print("\nDescriptive Statistics")
+print("----------------------")
+print("Mean (2 Days):", round(day2.mean(), 3))
+print("Mean (7 Days):", round(day7.mean(), 3))
+print("Std Dev (2 Days):", round(day2.std(), 3))
+print("Std Dev (7 Days):", round(day7.std(), 3))
+# Paired t-test
+# H1: Mean strength at 2 days < Mean strength at 7 days
+t_stat, p_value = ttest_rel(day2, day7, alternative='less')
+print("\nPaired t-Test")
+print("----------------------")
+print("t-Statistic :", round(t_stat, 4))
+print("P-Value     :", round(p_value, 6))
+alpha = 0.01
+print("\nDecision")
+print("----------------------")
+if p_value < alpha:
+    print("Reject the Null Hypothesis")
+    print("Conclusion:")
+    print("There is sufficient evidence that the mean concrete strength at 2 days is lower than at 7 days.")
+else:
+    print("Fail to Reject the Null Hypothesis")
+    print("Conclusion:")
+    print("There is insufficient evidence that the mean concrete strength at 2 days is lower than at 7 days.")
+`
+};
+
 function showProject(project){
   document.getElementById("title").textContent = "Project " + project;
   document.getElementById("display").textContent = projects[project];
