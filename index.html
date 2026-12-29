@@ -2,221 +2,349 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Projects</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek P | Software Developer Portfolio</title>
+<meta name="description" content="Abhishek P - BCA student and aspiring software developer. Explore my projects, skills and development journey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href='{{ url_for("static", filename="style.css") }}'>
 <style>
-:root{--bg:#f4f4f4;--card:#fff;--text:#1d1d1b;--blue:#0077cc;--blue-dark:#0056b3}
-@media (prefers-color-scheme:dark){:root{--bg:#171716;--card:#232321;--text:#f1f0ea}}
-body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);margin:0}
-header{background:var(--blue);color:#fff;text-align:center;font-size:35px;font-weight:bold;padding:14px}
-.container{display:flex;width:90%;margin:30px auto;gap:20px;flex-wrap:wrap}
-.left{flex:1 1 200px;max-width:280px;background:var(--card);border-radius:10px;padding:20px;box-shadow:0 0 10px rgba(0,0,0,.2);align-self:flex-start}
-.left h2{text-align:center;color:var(--blue);margin-top:0}
-.buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.left button{padding:15px;font-size:18px;font-weight:bold;border:none;border-radius:8px;background:var(--blue);color:#fff;cursor:pointer;transition:.3s}
-.left button:hover{background:var(--blue-dark)}
-.right{flex:4 1 320px;min-width:0;background:#1e1e1e;color:#00ff88;border-radius:10px;padding:20px;box-shadow:0 0 10px rgba(0,0,0,.2)}
-.title-row{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-.right h2{color:#fff;margin:0}
-pre{white-space:pre-wrap;font-size:15px;min-height:250px;border:2px solid var(--blue);border-radius:8px;padding:14px;margin:0;overflow-x:auto}
-#copy{padding:8px 18px;border:none;border-radius:8px;background:var(--blue);color:#fff;font-size:16px;cursor:pointer}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{--bg:#050816;--card:rgba(255,255,255,.06);--border:rgba(255,255,255,.12);--text:#fff;--muted:#a7aec4;--blue:#4f8cff;--purple:#9b5cff}
+body{font-family:"Inter",sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+section{padding:110px 8%;position:relative}
+.container{max-width:1200px;margin:auto}
+
+.background{position:fixed;inset:0;z-index:-10;overflow:hidden;background:radial-gradient(circle at 15% 20%,rgba(79,140,255,.15),transparent 30%),radial-gradient(circle at 85% 30%,rgba(155,92,255,.15),transparent 30%),radial-gradient(circle at 50% 90%,rgba(55,213,255,.08),transparent 30%)}
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.25;animation:float 10s ease-in-out infinite}
+.blob.one{width:300px;height:300px;background:#4f8cff;top:10%;left:-100px}
+.blob.two{width:350px;height:350px;background:#9b5cff;right:-120px;top:30%;animation-delay:2s}
+.blob.three{width:250px;height:250px;background:#37d5ff;bottom:5%;left:40%;animation-delay:4s}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(25px,-40px)}}
+
+nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:90%;max-width:1100px;background:rgba(10,15,35,.65);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--border);border-radius:20px;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;z-index:1000}
+.logo{font-size:21px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--blue)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:#c8cede;font-size:14px;transition:.3s}
+.nav-links a:hover{color:#fff}
+.menu-btn{display:none;cursor:pointer;font-size:25px}
+
+#home{min-height:100vh;display:flex;align-items:center;padding-top:150px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
+.badge{display:inline-block;padding:9px 15px;border:1px solid rgba(79,140,255,.35);border-radius:50px;background:rgba(79,140,255,.08);color:#8db5ff;font-size:13px;margin-bottom:22px}
+.hero h1{font-size:clamp(50px,7vw,90px);line-height:.95;letter-spacing:-5px;margin-bottom:25px}
+.gradient-text{background:linear-gradient(90deg,#fff,#6ea1ff,#b77aff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h2{font-size:25px;color:#c4c9d8;margin-bottom:20px;font-weight:500}
+.hero p{color:var(--muted);line-height:1.8;max-width:650px}
+.hero-buttons{display:flex;gap:15px;margin-top:35px;flex-wrap:wrap}
+.btn{padding:14px 22px;border-radius:12px;font-weight:600;font-size:14px;border:1px solid var(--border);transition:.3s;display:inline-block}
+.btn-primary{background:linear-gradient(135deg,var(--blue),var(--purple));border:none}
+.btn:hover{transform:translateY(-4px);box-shadow:0 15px 40px rgba(79,140,255,.18)}
+
+.profile-card{background:var(--card);border:1px solid var(--border);backdrop-filter:blur(25px);border-radius:30px;padding:30px;box-shadow:0 30px 100px rgba(0,0,0,.3);text-align:center}
+.profile-circle{width:170px;height:170px;margin:10px auto 25px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:50px;font-weight:800;background:linear-gradient(135deg,rgba(79,140,255,.3),rgba(155,92,255,.3));border:1px solid rgba(255,255,255,.15);box-shadow:0 0 60px rgba(79,140,255,.15)}
+.profile-card h3{font-size:25px}
+.profile-card p{color:var(--muted);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:30px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:15px;padding:18px 8px}
+.stat strong{display:block;font-size:22px}
+.stat span{color:var(--muted);font-size:11px}
+
+.section-title{margin-bottom:50px}
+.section-title span:first-child{color:var(--blue);font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.section-title h2{font-size:clamp(35px,5vw,55px);margin-top:10px;letter-spacing:-2px}
+.section-title p{color:var(--muted);margin-top:12px;max-width:650px;line-height:1.7}
+
+.about-grid,.projects,.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.glass-card{background:var(--card);border:1px solid var(--border);backdrop-filter:blur(20px);border-radius:24px;padding:30px;transition:.3s}
+.glass-card:hover{border-color:rgba(79,140,255,.35)}
+.glass-card h3{margin-bottom:15px}
+.glass-card p{color:var(--muted);line-height:1.8}
+
+.project-number{font-size:13px;color:#719fff;margin-bottom:20px}
+.project h3{font-size:27px;margin-bottom:12px}
+.project p{margin-bottom:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px}
+.tag{padding:7px 11px;border-radius:8px;background:rgba(79,140,255,.08);border:1px solid rgba(79,140,255,.15);font-size:11px;color:#a9c4ff}
+.project-link{color:#8db5ff;font-size:14px;font-weight:600}
+
+.queue{max-width:600px}
+.queue label{display:block;margin:15px 0 8px;color:var(--muted)}
+.queue input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff}
+.queue button{margin-top:20px;cursor:pointer;color:#fff;font-family:inherit}
+
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.skill{text-align:center;padding:25px 10px}
+.skill-icon{font-size:30px;margin-bottom:12px}
+.skill h4{font-size:14px}
+
+.timeline{max-width:800px;margin:auto;position:relative}
+.timeline::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:1px;background:rgba(255,255,255,.15)}
+.timeline-item{position:relative;padding-left:60px;margin-bottom:35px}
+.timeline-dot{position:absolute;left:13px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--blue);box-shadow:0 0 20px rgba(79,140,255,.7)}
+.timeline-item p{color:var(--muted);line-height:1.6}
+
+.contact-box{text-align:center;padding:70px 30px}
+.contact-box h2{font-size:clamp(40px,6vw,70px);letter-spacing:-3px;margin-bottom:20px}
+.contact-box p{max-width:600px;margin:auto}
+.socials{display:flex;justify-content:center;gap:15px;margin-top:30px;flex-wrap:wrap}
+footer{text-align:center;padding:35px;border-top:1px solid var(--border);color:var(--muted);font-size:13px}
+
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+.hero,.about-grid,.projects,.cert-grid{grid-template-columns:1fr}
+.hero h1{font-size:60px}
+.skills-grid{grid-template-columns:repeat(2,1fr)}
+.nav-links{display:none;position:absolute;top:65px;left:0;right:0;background:rgba(10,15,35,.95);flex-direction:column;padding:25px;border-radius:18px}
+.nav-links.show{display:flex}
+.menu-btn{display:block}
+}
+@media(max-width:500px){
+section{padding:80px 6%}
+.hero h1{font-size:48px;letter-spacing:-3px}
+.stats{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header>Projects</header>
-<div class="container">
-  <div class="left">
-    <h2>Projects</h2>
-    <div class="buttons">
-      <button onclick="showProject(1)">1</button>
-      <button onclick="showProject(2)">2</button>
-      <button onclick="showProject(3)">3</button>
-      <button onclick="showProject(4)">4</button>
-      <button onclick="showProject(5)">5</button>
-      <button onclick="showProject(6)">6</button>
+
+<div class="background"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
+
+<nav>
+  <div class="logo">ABHISHEK<span>.</span></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</nav>
+
+<section id="home">
+  <div class="container hero">
+    <div class="reveal">
+      <div class="badge">● Available for Opportunities</div>
+      <h1>Hi, I'm <span class="gradient-text">Abhishek.</span></h1>
+      <h2>BCA Student &amp; Aspiring Software Developer</h2>
+      <p>I turn ideas into practical software solutions. I'm passionate about web development, programming, databases and building projects that solve real-world problems.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">Explore My Work →</a>
+        <a href="#contact" class="btn">Contact Me</a>
+      </div>
+    </div>
+    <div class="profile-card reveal">
+      <div class="profile-circle">AP</div>
+      <h3>Abhishek P</h3>
+      <p>Developer • Learner • Problem Solver</p>
+      <div class="stats">
+        <div class="stat"><strong>4+</strong><span>Projects</span></div>
+        <div class="stat"><strong>10+</strong><span>Technologies</span></div>
+        <div class="stat"><strong>∞</strong><span>Ideas</span></div>
+      </div>
     </div>
   </div>
-  <div class="right">
-    <div class="title-row">
-      <h2 id="title">Select a Project</h2>
-      <button id="copy" onclick="copyProject()">Copy</button>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>01 — About Me</span>
+      <h2>More than just<br><span class="gradient-text">writing code.</span></h2>
+      <p>I'm a BCA student building my foundation in software development and exploring how technology can be used to create useful solutions.</p>
     </div>
-    <pre id="display">Click any project button to view its information.</pre>
+    <div class="about-grid">
+      <div class="glass-card reveal">
+        <h3>👨‍💻 Who I Am</h3>
+        <p>I'm Abhishek P, a computer applications student interested in software development, web technologies, databases and problem solving. I enjoy learning new technologies and turning what I learn into practical projects.</p>
+      </div>
+      <div class="glass-card reveal">
+        <h3>🎯 What I'm Working Towards</h3>
+        <p>My goal is to continuously improve my technical skills, build meaningful projects and develop a strong career in technology. I believe the best way to learn programming is by building real applications.</p>
+      </div>
+    </div>
   </div>
-</div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>02 — Featured Work</span>
+      <h2>Things I've <span class="gradient-text">built.</span></h2>
+      <p>A selection of projects I've worked on while learning programming, web development, databases and machine learning.</p>
+    </div>
+    <div class="projects">
+      <div class="glass-card project reveal">
+        <div class="project-number">PROJECT 01</div>
+        <h3>SkillSwapHub</h3>
+        <p>A peer-to-peer skill exchange platform where users can share skills, find people to learn from, teach others, communicate and build knowledge together without money being the barrier.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+        <a href="https://skill-swap-hub-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">View Project →</a>
+      </div>
+      <div class="glass-card project reveal">
+        <div class="project-number">PROJECT 02</div>
+        <h3>Smart Queue Predictor</h3>
+        <p>A machine-learning based application that predicts customer waiting time using information such as people in queue, number of counters and average service time.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Linear Regression</span><span class="tag">Flask</span></div>
+        <a href="#predictor" class="project-link">View Project →</a>
+      </div>
+      <div class="glass-card project reveal">
+        <div class="project-number">PROJECT 03</div>
+        <h3>E-Commerce Website</h3>
+        <p>A responsive e-commerce website created to demonstrate front-end development skills, page structure, styling and user-friendly interface design.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Web Design</span><span class="tag">Responsive UI</span></div>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+      <div class="glass-card project reveal">
+        <div class="project-number">PROJECT 04</div>
+        <h3>Sales Dashboard</h3>
+        <p>An Excel-based sales dashboard designed to organize, analyze and visually present sales information for easier understanding and decision making.</p>
+        <div class="tags"><span class="tag">Microsoft Excel</span><span class="tag">Data Analysis</span><span class="tag">Dashboard</span></div>
+        <a href="#" class="project-link">View Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMART QUEUE FORM (works only when run with Flask) -->
+<section id="predictor">
+  <div class="container">
+    <div class="glass-card queue">
+      <h3>🤖 Smart Queue Management System</h3>
+      <p>AI-Based Waiting Time Prediction</p>
+      <form action="/predict" method="POST">
+        <label>Number of People Ahead</label>
+        <input type="number" name="people" required>
+        <label>Average Service Time (minutes)</label>
+        <input type="number" name="service_time" required>
+        <button type="submit" class="btn btn-primary">Predict Waiting Time</button>
+      </form>
+      {% if prediction %}
+      <div class="result">
+        <h3>Prediction Result</h3>
+        <p><strong>People Ahead:</strong> {{ people }}</p>
+        <p><strong>Service Time:</strong> {{ service_time }} min</p>
+        <p><strong>Estimated Waiting Time:</strong> {{ prediction }} minutes</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<!-- END SMART QUEUE FORM -->
+
+<section id="skills">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>03 — Skills</span>
+      <h2>My <span class="gradient-text">toolkit.</span></h2>
+      <p>Technologies and tools I've learned and worked with.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="glass-card skill reveal"><div class="skill-icon">🐍</div><h4>Python</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">☕</div><h4>Java</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">⚙️</div><h4>C / C++</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">🌐</div><h4>HTML</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">🎨</div><h4>CSS</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">⚡</div><h4>JavaScript</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">🗄️</div><h4>MySQL / SQL</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">🔥</div><h4>Flask</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">📊</div><h4>Excel</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">🐙</div><h4>Git / GitHub</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">☁️</div><h4>AWS</h4></div>
+      <div class="glass-card skill reveal"><div class="skill-icon">🧠</div><h4>Machine Learning</h4></div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="container">
+    <div class="section-title reveal">
+      <span>04 — Journey</span>
+      <h2>My <span class="gradient-text">journey.</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <h3>Building Real Projects</h3>
+        <p>Developing projects such as SkillSwapHub and Smart Queue Predictor while improving my development skills.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title reveal">
+      <span>05 — Certifications</span>
+      <h2>Learning never <span class="gradient-text">stops.</span></h2>
+    </div>
+    <div class="cert-grid">
+      <div class="glass-card reveal"><h3>HTML &amp; CSS Developer</h3><p>Udemy Certification</p></div>
+      <div class="glass-card reveal"><h3>Continuous Technical Learning</h3><p>Currently developing skills in programming, web development, databases and software development.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title reveal">
+      <span>06 — Beyond Code</span>
+      <h2>A little more <span class="gradient-text">about me.</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="glass-card reveal"><h3>🌍 Languages</h3><p>English • Kannada • Tamil</p></div>
+      <div class="glass-card reveal"><h3>📚 Interests</h3><p>Reading • Technology • Learning New Skills • Building Projects • Exploring Opportunities</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="glass-card contact-box reveal">
+      <div class="section-title"><span>07 — Contact</span></div>
+      <h2>Let's build something <span class="gradient-text">great.</span></h2>
+      <p>I'm always interested in learning, building projects and exploring opportunities where I can grow as a software developer.</p>
+      <div class="socials">
+        <!-- CHANGE THESE LINKS -->
+        <a href="https://debug-with-abhi.github.io/" target="_blank" class="btn btn-primary">GitHub</a>
+        <a href="https://www.linkedin.com/" target="_blank" class="btn">LinkedIn</a>
+        <a href="mailto:abhicourse4@gmail.com" class="btn">Email Me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Abhishek P. Designed &amp; Built with HTML, CSS &amp; JavaScript.</footer>
+
 <script>
-// Closing script tags inside a program must be written as <\/script>
-const projects = {
-1: String.raw`import pandas as pd
-# Load the dataset
-df = pd.read_csv(r"players_test.csv")
-# Total number of players
-total_players = len(df)
-print("Total Players:", total_players)
-# a) Probability distribution of genders
-print("\n(a) Probability Distribution of Genders")
-gender_prob = df["Gender"].value_counts(normalize=True)
-print(gender_prob)
-# b) Probability of each batting style
-print("\n(b) Probability of Each Batting Style")
-batting_prob = df["Batting_Style"].value_counts(normalize=True)
-print(batting_prob)
-# c) Probability of each bowling style
-print("\n(c) Probability of Each Bowling Style")
-bowling_prob = df["Bowling_Style"].value_counts(normalize=True)
-print(bowling_prob)
-# d) Probability distribution of player positions
-print("\n(d) Probability Distribution of Player Positions")
-position_prob = df["Position"].value_counts(normalize=True)
-print(position_prob)
-# e) Probability distribution of countries
-print("\n(e) Probability Distribution of Countries")
-country_prob = df["Country"].value_counts(normalize=True)
-print(country_prob)
-`,
-
-2: String.raw`from math import comb
-# Given values
-n = 10
-p = 0.8
-q = 1 - p
-# Function to calculate Binomial Probability
-def binomial_probability(n, x, p):
-    return comb(n, x) * (p ** x) * ((1 - p) ** (n - x))
-# (a) Probability that every visitor buys a souvenir
-prob_every = binomial_probability(n, 10, p)
-# (b) Probability that at most 7 visitors buy souvenirs
-prob_max7 = 0
-for x in range(0, 8):
-    prob_max7 += binomial_probability(n, x, p)
-# Display results
-print("Probability that every visitor buys a souvenir =", round(prob_every, 4))
-print("Probability that at most 7 visitors buy souvenirs =", round(prob_max7, 4))
-`,
-
-3: String.raw`import pandas as pd
-# Read the CSV file
-df = pd.read_csv(r"sample.csv")
-# Total number of students
-total_students = len(df)
-# Probability of scoring less than 800
-less_than_800 = len(df[df["SAT_Score"] < 800])
-prob_less_800 = less_than_800 / total_students
-# Probability of scoring more than 1300
-more_than_1300 = len(df[df["SAT_Score"] > 1300])
-prob_more_1300 = more_than_1300 / total_students
-# Display Results
-print("Total Students:", total_students)
-print("Students scoring less than 800:", less_than_800)
-print("Probability of scoring less than 800:", round(prob_less_800, 4))
-print("\nStudents scoring more than 1300:", more_than_1300)
-print("Probability of scoring more than 1300:", round(prob_more_1300, 4))
-`,
-
-4: String.raw`import pandas as pd
-from scipy.stats import ttest_1samp
-# Read the dataset
-df = pd.read_csv(r"mobile_time.csv")
-# Display first five records
-print(df.head())
-# One Sample t-Test
-t_statistic, p_value = ttest_1samp(df["Mobile_Time"], popmean=144)
-print("\nOne Sample t-Test Results")
-print("-------------------------")
-print("Sample Size :", len(df))
-print("Sample Mean :", round(df["Mobile_Time"].mean(), 2))
-print("t-Statistic :", round(t_statistic, 4))
-print("P-Value     :", round(p_value, 4))
-# Decision
-alpha = 0.05
-if p_value < alpha:
-    print("\nDecision: Reject the Null Hypothesis (H0)")
-    print("Conclusion: The population mean time spent accessing the Internet via mobile devices is significantly different from 144 minutes.")
-else:
-    print("\nDecision: Fail to Reject the Null Hypothesis (H0)")
-    print("Conclusion: There is no significant evidence that the population mean differs from 144 minutes.")
-`,
-
-5: String.raw`import pandas as pd
-from scipy.stats import ttest_ind
-# Read CSV file
-df = pd.read_csv("wing.csv")
-# Extract the two samples
-wingA = df["Wing_A"]
-wingB = df["Wing_B"]
-# Perform Independent Two Sample t-test
-t_stat, p_value = ttest_ind(wingA, wingB)
-print("Mean Delivery Time - Wing A:", round(wingA.mean(),2))
-print("Mean Delivery Time - Wing B:", round(wingB.mean(),2))
-print("T Statistic:", round(t_stat,4))
-print("P Value:", round(p_value,4))
-alpha = 0.05
-if p_value < alpha:
-    print("\nReject the Null Hypothesis")
-    print("Conclusion: There is a significant difference in the mean delivery time between Wing A and Wing B.")
-else:
-    print("\nFail to Reject the Null Hypothesis")
-    print("Conclusion: There is no significant difference in the mean delivery time between Wing A and Wing B.")
-`,
-
-6: String.raw`import pandas as pd
-from scipy.stats import ttest_rel
-# Read CSV file
-df = pd.read_csv("Concrete.csv")
-print("First 5 rows:")
-print(df.head())
-# Check column names
-print("\nColumns:", df.columns.tolist())
-# Rename these if your CSV has different column names
-day2 = df.iloc[:, 0]      # First column (2 Days)
-day7 = df.iloc[:, 1]      # Second column (7 Days)
-# Descriptive Statistics
-print("\nDescriptive Statistics")
-print("----------------------")
-print("Mean (2 Days):", round(day2.mean(), 3))
-print("Mean (7 Days):", round(day7.mean(), 3))
-print("Std Dev (2 Days):", round(day2.std(), 3))
-print("Std Dev (7 Days):", round(day7.std(), 3))
-# Paired t-test
-# H1: Mean strength at 2 days < Mean strength at 7 days
-t_stat, p_value = ttest_rel(day2, day7, alternative='less')
-print("\nPaired t-Test")
-print("----------------------")
-print("t-Statistic :", round(t_stat, 4))
-print("P-Value     :", round(p_value, 6))
-alpha = 0.01
-print("\nDecision")
-print("----------------------")
-if p_value < alpha:
-    print("Reject the Null Hypothesis")
-    print("Conclusion:")
-    print("There is sufficient evidence that the mean concrete strength at 2 days is lower than at 7 days.")
-else:
-    print("Fail to Reject the Null Hypothesis")
-    print("Conclusion:")
-    print("There is insufficient evidence that the mean concrete strength at 2 days is lower than at 7 days.")
-`
-};
-
-function showProject(project){
-  document.getElementById("title").textContent = "Project " + project;
-  document.getElementById("display").textContent = projects[project];
-  document.getElementById("copy").textContent = "Copy";
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
 }
 
-async function copyProject(){
-  const btn = document.getElementById("copy");
-  const box = document.getElementById("display");
-  let ok = false;
-  try { await navigator.clipboard.writeText(box.textContent); ok = true; } catch (e) {}
-  if (!ok) {
-    const r = document.createRange(); r.selectNodeContents(box);
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    try { ok = document.execCommand("copy"); } catch (e) {}
-  }
-  btn.textContent = ok ? "Copied ✓" : "Copy failed";
-  setTimeout(() => btn.textContent = "Copy", 1500);
+const reveals = document.querySelectorAll(".reveal");
+function revealOnScroll() {
+  reveals.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+      el.classList.add("active");
+    }
+  });
 }
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll();
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
 </script>
 </body>
 </html>
