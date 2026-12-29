@@ -72,11 +72,6 @@ nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);width:90%;max-wi
 .tag{padding:7px 11px;border-radius:8px;background:rgba(79,140,255,.08);border:1px solid rgba(79,140,255,.15);font-size:11px;color:#a9c4ff}
 .project-link{color:#8db5ff;font-size:14px;font-weight:600}
 
-.queue{max-width:600px}
-.queue label{display:block;margin:15px 0 8px;color:var(--muted)}
-.queue input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#fff}
-.queue button{margin-top:20px;cursor:pointer;color:#fff;font-family:inherit}
-
 .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .skill{text-align:center;padding:25px 10px}
 .skill-icon{font-size:30px;margin-bottom:12px}
@@ -110,6 +105,7 @@ section{padding:80px 6%}
 .hero h1{font-size:48px;letter-spacing:-3px}
 .stats{grid-template-columns:1fr}
 }
+.projects{grid-template-columns:1fr}
 </style>
 </head>
 <body>
@@ -146,7 +142,7 @@ section{padding:80px 6%}
       <h3>Abhishek P</h3>
       <p>Developer • Learner • Problem Solver</p>
       <div class="stats">
-        <div class="stat"><strong>4+</strong><span>Projects</span></div>
+        <div class="stat"><strong>1</strong><span>Project</span></div>
         <div class="stat"><strong>10+</strong><span>Technologies</span></div>
         <div class="stat"><strong>∞</strong><span>Ideas</span></div>
       </div>
@@ -178,8 +174,8 @@ section{padding:80px 6%}
   <div class="container">
     <div class="section-title reveal">
       <span>02 — Featured Work</span>
-      <h2>Things I've <span class="gradient-text">built.</span></h2>
-      <p>A selection of projects I've worked on while learning programming, web development, databases and machine learning.</p>
+      <h2>Something I've <span class="gradient-text">built.</span></h2>
+      <p>A project I've built while learning programming, web development and databases.</p>
     </div>
     <div class="projects">
       <div class="glass-card project reveal">
@@ -189,56 +185,9 @@ section{padding:80px 6%}
         <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
         <a href="https://skill-swap-hub-five.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">View Project →</a>
       </div>
-      <div class="glass-card project reveal">
-        <div class="project-number">PROJECT 02</div>
-        <h3>Smart Queue Predictor</h3>
-        <p>A machine-learning based application that predicts customer waiting time using information such as people in queue, number of counters and average service time.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Linear Regression</span><span class="tag">Flask</span></div>
-        <a href="#predictor" class="project-link">View Project →</a>
-      </div>
-      <div class="glass-card project reveal">
-        <div class="project-number">PROJECT 03</div>
-        <h3>E-Commerce Website</h3>
-        <p>A responsive e-commerce website created to demonstrate front-end development skills, page structure, styling and user-friendly interface design.</p>
-        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Web Design</span><span class="tag">Responsive UI</span></div>
-        <a href="#" class="project-link">View Project →</a>
-      </div>
-      <div class="glass-card project reveal">
-        <div class="project-number">PROJECT 04</div>
-        <h3>Sales Dashboard</h3>
-        <p>An Excel-based sales dashboard designed to organize, analyze and visually present sales information for easier understanding and decision making.</p>
-        <div class="tags"><span class="tag">Microsoft Excel</span><span class="tag">Data Analysis</span><span class="tag">Dashboard</span></div>
-        <a href="#" class="project-link">View Project →</a>
-      </div>
     </div>
   </div>
 </section>
-
-<!-- SMART QUEUE FORM (works only when run with Flask) -->
-<section id="predictor">
-  <div class="container">
-    <div class="glass-card queue">
-      <h3>🤖 Smart Queue Management System</h3>
-      <p>AI-Based Waiting Time Prediction</p>
-      <form action="/predict" method="POST">
-        <label>Number of People Ahead</label>
-        <input type="number" name="people" required>
-        <label>Average Service Time (minutes)</label>
-        <input type="number" name="service_time" required>
-        <button type="submit" class="btn btn-primary">Predict Waiting Time</button>
-      </form>
-      {% if prediction %}
-      <div class="result">
-        <h3>Prediction Result</h3>
-        <p><strong>People Ahead:</strong> {{ people }}</p>
-        <p><strong>Service Time:</strong> {{ service_time }} min</p>
-        <p><strong>Estimated Waiting Time:</strong> {{ prediction }} minutes</p>
-      </div>
-      {% endif %}
-    </div>
-  </div>
-</section>
-<!-- END SMART QUEUE FORM -->
 
 <section id="skills">
   <div class="container">
@@ -274,7 +223,7 @@ section{padding:80px 6%}
       <div class="timeline-item reveal">
         <div class="timeline-dot"></div>
         <h3>Building Real Projects</h3>
-        <p>Developing projects such as SkillSwapHub and Smart Queue Predictor while improving my development skills.</p>
+        <p>Developing SkillSwapHub while improving my development skills.</p>
       </div>
     </div>
   </div>
